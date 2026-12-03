@@ -44,7 +44,8 @@ disconnected – with near-zero idle power draw and minimal permissions. The app
 - No management of the hotspot SSID/password (the Android system configuration applies).
 - No root, no Device Owner, no Shizuku, no accessibility services, no Wireless Debugging.
 - **No semi-automatic fallback** (deliberately rejected): if the daemon is missing, there is only a notice.
-- No foreground service, no polling, no persistent notification icon.
+- No foreground service, no polling, no persistent notification icon. (Bounded exceptions: the battery
+  check every ~10 min while an own hotspot runs, and at most three re-checks while Wi-Fi holds it back, ADR-21.)
 - No history log, no telemetry, no Internet permission.
 - No Play Store / F-Droid. Distribution: personal use, sideload via ADB; source code and release builds on GitHub (ADR-25).
 - No support for Android < 16 (minSdk 36). Testing happens only on the test device (Android 16).
@@ -154,10 +155,13 @@ sequenceDiagram
 
 ### 2.4 Daemon in detail
 - **Start** (by `start-daemon.ps1`):
-  1. `pm path io.github.christian1297.pairspot` → determine the APK path.
-  2. Stop a running daemon (if any).
-  3. `setsid nohup app_process -Djava.class.path=<APK> /system/bin --nice-name=pairspotd io.github.christian1297.pairspot.daemon.Main </dev/null >/dev/null 2>&1 &`
-  4. Wait a few seconds, check the process via `ps`, print the result in plain language.
+  1. Choose the phone: exactly one ready device is used; with several (or one still waiting for the
+     USB-debugging confirmation) the script asks, `ANDROID_SERIAL` picks without asking.
+  2. `pm path io.github.christian1297.pairspot` → determine the APK path; its SHA-256 must match the one
+     `install.cmd` recorded, otherwise abort.
+  3. Stop a running daemon (if any).
+  4. `setsid nohup app_process -Djava.class.path=<APK> /system/bin --nice-name=pairspotd io.github.christian1297.pairspot.daemon.Main </dev/null >/dev/null 2>&1 &`
+  5. Wait a few seconds, check the process via `ps`, print the result in plain language.
 - **Initialisation in the daemon:**
   1. Determine its own APK from `java.class.path`; check that the path is under `/data/app/`
      (never `/sdcard` or similar), otherwise abort.
@@ -376,7 +380,7 @@ the Quick Settings panel is open.
 | 16 | No semi-automatic fallback | deliberate user decision | fallback action in the notification |
 | 17 | UID observation via `ActivityManager.addOnUidImportanceListener` + `java.lang.reflect.Proxy` | the framework builds the version-dependent `IUidObserver` itself → more robust for Android 17 | own `IUidObserver` stubs |
 | 18 | USB debugging stays on permanently (confirmed by PoC-6) | the daemon lives in adbd's cgroup and dies with it (cannot be avoided without root) | turn off debugging after start |
-| 19 | Tooling from M1: AGP 9.5.3, Gradle 9.6.0, built-in Kotlin (Compose plugin 2.3.21), Build-Tools 37.0.0, compileSdk 37.2; automatic SDK download off | Android 16 **and** 17 as targets; Studio 2026.2 ships JBR 25, which cannot run Gradle 8.13; Compose 1.13 requires compileSdk ≥ 37.1 | AGP 8.13 + separate JDK 17 (no API 37) |
+| 19 | Tooling from M1: AGP 9.5.3, Gradle 9.9.1, built-in Kotlin (Compose plugin 2.4.21), Build-Tools 37.0.0, compileSdk 37.2; automatic SDK download off | Android 16 **and** 17 as targets; Studio 2026.2 ships JBR 25, which cannot run Gradle 8.13; Compose 1.13 requires compileSdk ≥ 37.1 | AGP 8.13 + separate JDK 17 (no API 37) |
 | 20 | Retry after 10 s only if it still fits into the event's time budget (ADR-24); query STATUS before turning on | stay within the goAsync window (≈ 60 s) [PoC-10]; hotspot already running → no action, no message (also prevents a loop caused by Wi-Fi dropping when the hotspot turns on) | retry via alarm |
 | 21 | Wi-Fi loss via `registerNetworkCallback(PendingIntent)` on cellular + `NET_CAPABILITY_FOREGROUND`, armed only while a trigger device is connected and Wi-Fi is blocking | the PendingIntent variant only reports "available"; M1 device test: it fires **once** and is removed by the system 5 s later → arm it deliberately, if it fires while Wi-Fi still counts as connected (usually the handover itself, when both networks are briefly up or Wi-Fi is weak but not yet gone; rarely another app holding cellular), re-arm after 15 s, 1 min and 5 min, then wait for the next Bluetooth or settings event (device test 0.7.2: a flat 5 min delay switched on only ≈ 7 min after leaving Wi-Fi); a timer-free variant would need the daemon to report network changes, deliberately not done [PoC-11] | check only on the BT event |
 | 22 | Grace timer inexact without additional permission, 40 s requested → ≈ 40–70 s (M1 device test: 60 s resulted in up to 105 s) | no new permission (decided by the user on 2026-12-03) | `USE_EXACT_ALARM` for exactly 60 s |
@@ -485,10 +489,10 @@ Neutral trigger: a second BT device (e.g. headphones); practical test with the c
 ### M2+ – Convenience
 - F11 Quick Settings tile.
 - F13 SSID whitelist – only after separate approval of the location permission it would then require.
-- Optional: publication on GitHub (README, license, final package name).
+- Publication on GitHub: done (README, license, package name `io.github.christian1297.pairspot`).
 
 ---
 
 ## 9. Deliberately deferred decisions
 1. How to proceed once the research budget is exhausted, if PoC 1–3 fail (semi-automatic app or stop).
-2. Final package name (possibly `io.github.<account>.pairspot`) – at the latest before publishing on GitHub.
+2. ~~Final package name~~ – decided: `io.github.christian1297.pairspot`.

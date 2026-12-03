@@ -76,24 +76,138 @@ function Get-AdbPath {
         'next to install.cmd (or add it to PATH).')
 }
 
+# Messages adb wrote to stderr during the last Invoke-Adb call (for error texts).
+$script:AdbErrors = @()
+
+# Runs adb. Standard output goes to the pipeline. On stderr, a transport error ("error: device
+# not found", "more than one device", "device offline", ...) stops the script with adb's own text
+# instead of a confusing follow-up error; server start notices are dropped, anything else is shown.
 function Invoke-Adb {
-    & (Get-AdbPath) @args
+    $script:AdbErrors = @()
+    $output = & (Get-AdbPath) @args 2>&1
+    foreach ($item in $output) {
+        if ($item -isnot [System.Management.Automation.ErrorRecord]) { $item; continue }
+        $text = $item.ToString().Trim()
+        if (-not $text -or $text.StartsWith('* ')) { continue }
+        # Case-sensitive: only adb's own lowercase messages, not stderr of a command on the phone.
+        # adb prefixes its messages with its program name ("adb.exe:" on Windows). The prefix is
+        # required, so a lowercase "error:" printed by a command on the phone does not stop the script.
+        if ($text -cmatch '^adb(\.exe)?: error: (.+)$') { Stop-WithError "adb: $($Matches[2])" }
+        if ($text -cmatch "^adb(\.exe)?: (device '.+' not found|no devices/emulators found|more than one device.*)$") {
+            Stop-WithError "adb: $($Matches[2])"
+        }
+        $script:AdbErrors += $text
+        Write-Note $text
+    }
 }
 
-function Assert-Device {
-    $lines = @(Invoke-Adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '\S' })
-    $ready = @($lines | Where-Object { $_ -match "`tdevice$" })
-    $unauthorized = @($lines | Where-Object { $_ -match "`tunauthorized$" })
-    if ($ready.Count -eq 0 -and $unauthorized.Count -gt 0) {
-        Stop-WithError 'The phone is asking for USB debugging permission. Please confirm on the display and run again.'
-    }
-    if ($ready.Count -eq 0) {
-        Stop-WithError 'No phone found. Check: USB data cable, Developer options > USB debugging on.'
-    }
-    if ($ready.Count -gt 1 -and -not $env:ANDROID_SERIAL) {
-        Stop-WithError 'Multiple devices connected. Connect only one or set ANDROID_SERIAL.'
+# Parses "adb devices -l" into objects. Pure function, see scripts\test\Test-Devices.ps1.
+function ConvertFrom-AdbDeviceList([string[]]$Lines) {
+    foreach ($line in $Lines) {
+        if ($line -notmatch '^(\S+)\s+(device|unauthorized|authorizing|offline|connecting|no permissions)\b(.*)$') { continue }
+        $serial = $Matches[1]; $state = $Matches[2]; $rest = $Matches[3]
+        $model = if ($rest -match '\bmodel:(\S+)') { $Matches[1] -replace '_', ' ' } else { '' }
+        # Told apart by the serial: Windows adb omits the usb: field. Wi-Fi debugging shows up as
+        # ip:port or as an mDNS name (adb-<serial>-<id>._adb-tls-connect._tcp).
+        $connection = if ($serial -like 'emulator-*') { 'emulator' }
+            elseif ($serial -match ':\d+$|\._adb-tls-') { 'Wi-Fi' }
+            else { 'USB' }
+        [pscustomobject]@{ Serial = $serial; State = $state; Model = $model; Connection = $connection }
     }
 }
+
+function Format-Device($Device) {
+    $name = if ($Device.Model) { $Device.Model } else { 'Android device' }
+    return "$name ($($Device.Connection), $($Device.Serial))"
+}
+
+# Picks the phone and binds every following adb call to it (ANDROID_SERIAL, this process only),
+# so a second device - another phone, an emulator, or the same phone over Wi-Fi debugging - can
+# never interfere. Waits for the USB debugging confirmation instead of giving up at once.
+function Select-Device([int]$TimeoutSeconds = 60, [int]$GraceSeconds = 3) {
+    $wanted = $env:ANDROID_SERIAL
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    $told = @{}
+    while ($true) {
+        $devices = @(ConvertFrom-AdbDeviceList @(Invoke-Adb devices -l))
+        if ($wanted) { $devices = @($devices | Where-Object { $_.Serial -eq $wanted }) }
+        # USB first: a daemon started over Wi-Fi debugging dies when Wi-Fi debugging is turned off.
+        $ready = @(@($devices | Where-Object { $_.State -eq 'device' -and $_.Connection -eq 'USB' }) +
+            @($devices | Where-Object { $_.State -eq 'device' -and $_.Connection -ne 'USB' }))
+        $pending = @($devices | Where-Object { $_.State -ne 'device' })
+        # Waiting for a confirmation on a phone's display: that phone may be the one the user
+        # means, so never pick another device meanwhile.
+        $unconfirmed = @($pending | Where-Object { $_.State -in 'unauthorized', 'authorizing' })
+        $elapsed = $clock.Elapsed.TotalSeconds
+        $settled = $pending.Count -eq 0 -or ($unconfirmed.Count -eq 0 -and $elapsed -ge $GraceSeconds)
+
+        if ($ready.Count -eq 1 -and $settled) { $chosen = $ready[0]; break }
+        if ($ready.Count -gt 1 -and $settled) { $chosen = Read-DeviceChoice $ready; break }
+        # Not confirmed in time, but other devices are ready: ask instead of choosing silently.
+        if ($ready.Count -ge 1 -and $unconfirmed.Count -gt 0 -and $elapsed -ge $TimeoutSeconds) {
+            Write-Attention "$(@($unconfirmed | ForEach-Object { Format-Device $_ }) -join ', ') was not confirmed."
+            $chosen = Read-DeviceChoice $ready; break
+        }
+
+        foreach ($d in $pending) {
+            $key = "$($d.Serial)/$($d.State)"
+            if ($told.ContainsKey($key)) { continue }
+            $told[$key] = $true
+            if ($d.State -eq 'unauthorized') {
+                Write-Attention ('The phone asks "Allow USB debugging?". Confirm on its display ' +
+                    '(tick "Always allow from this computer"). Waiting...')
+            } elseif ($d.State -eq 'no permissions') {
+                Write-Attention "No permission to access $($d.Serial). Check the USB driver or try another USB port."
+            } else {
+                Write-Note "Waiting for $(Format-Device $d) ($($d.State))..."
+            }
+        }
+
+        if ($elapsed -ge $TimeoutSeconds) {
+            if ($pending | Where-Object { $_.State -eq 'unauthorized' }) {
+                Stop-WithError 'USB debugging was not confirmed on the phone. Confirm it and run again.'
+            }
+            if ($wanted) { Stop-WithError "Device $wanted (ANDROID_SERIAL) not found." }
+            Stop-WithError 'No phone found. Check: USB data cable, Developer options > USB debugging on.'
+        }
+        # Without any device after a few seconds there is nothing to wait for.
+        if ($devices.Count -eq 0 -and $elapsed -ge 10) { $TimeoutSeconds = 0 }
+        Start-Sleep -Seconds 1
+    }
+    $env:ANDROID_SERIAL = $chosen.Serial
+    Write-Ok "Phone: $(Format-Device $chosen)"
+    if ($chosen.Connection -eq 'Wi-Fi') {
+        Write-Attention ('Connected over Wi-Fi debugging. The service stops when Wi-Fi debugging is turned off; ' +
+            'a USB connection is recommended.')
+    }
+}
+
+# No console to ask (e.g. started from another program): then the choice must come from ANDROID_SERIAL.
+function Test-InputRedirected { [Console]::IsInputRedirected }
+
+function Read-DeviceChoice($Devices) {
+    Write-Step 'Choose the device:'
+    for ($i = 0; $i -lt $Devices.Count; $i++) { Write-Note "$($i + 1)) $(Format-Device $Devices[$i])" }
+    if (Test-InputRedirected) {
+        Stop-WithError 'No console to choose the device. Connect only the wanted phone or set ANDROID_SERIAL to its serial.'
+    }
+    while ($true) {
+        $answer = Read-Host "    Use which device? (1-$($Devices.Count), Enter = cancel)"
+        if (-not $answer) { Stop-WithError 'Cancelled.' }
+        $n = 0
+        if ([int]::TryParse($answer, [ref]$n) -and $n -ge 1 -and $n -le $Devices.Count) { return $Devices[$n - 1] }
+        Write-Note "Please enter a number from 1 to $($Devices.Count)."
+    }
+}
+
+# Kept for the existing call sites: select once per script run.
+function Assert-Device {
+    if (-not $script:DeviceSelected) {
+        Select-Device
+        $script:DeviceSelected = $true
+    }
+}
+$script:DeviceSelected = $false
 
 # Path of the installed APK, or $null. Strictly validated because it ends up in a shell command.
 function Get-InstalledApkPath {
@@ -134,9 +248,14 @@ function Stop-PairSpotDaemon {
     Write-Ok 'stopped'
 }
 
-function Show-DaemonLog {
+# Messages since $Since (phone time in epoch seconds), with a PID only those of that process.
+function Show-DaemonLog([string]$Since, [string]$DaemonPid = '') {
     Write-Step 'Recent daemon messages (logcat)'
-    Invoke-Adb logcat -d -t 15 -s $PairSpot.LogTag | ForEach-Object { Write-Note $_ }
+    $range = if ($Since -match '^\d+$') { @('-T', "$Since.000") } else { @() }
+    # Filter first, then take the last lines ("-t" would count lines of the whole log).
+    @(Invoke-Adb logcat -d @range -s $PairSpot.LogTag) |
+        Where-Object { $_ -notmatch '^-+ beginning of' -and (-not $DaemonPid -or $_ -match "^\S+ \S+\s+$DaemonPid\s") } |
+        Select-Object -Last 8 | ForEach-Object { Write-Note $_ }
 }
 
 # SHA-256 of the APK that install.ps1 installed. The daemon runs as shell, so it is only started
@@ -163,6 +282,7 @@ function Start-PairSpotDaemon {
     Stop-PairSpotDaemon
 
     Write-Step 'Starting daemon'
+    $since = ([string](Invoke-Adb shell date +%s)).Trim()
     $command = "setsid nohup app_process -Djava.class.path=$apk /system/bin " +
         "--nice-name=$($PairSpot.NiceName) $($PairSpot.DaemonClass) </dev/null >/dev/null 2>&1 &"
     Invoke-Adb shell $command | Out-Null
@@ -170,12 +290,12 @@ function Start-PairSpotDaemon {
 
     $daemonPid = Get-DaemonPid
     if (-not $daemonPid) {
-        Show-DaemonLog
+        Show-DaemonLog $since
         Stop-WithError 'Daemon is not running. See messages above for details.'
     }
     $oom = ([string](Invoke-Adb shell cat /proc/$daemonPid/oom_score_adj)).Trim()
     Write-Ok "Daemon running (PID $daemonPid, oom_score_adj $oom)"
-    Show-DaemonLog
+    Show-DaemonLog $since $daemonPid
 }
 
 

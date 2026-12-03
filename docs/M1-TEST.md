@@ -62,7 +62,7 @@ Please report the result for each row briefly (✅ / ❌ + what happened).
 | G10 | dropped – hotspot and Wi-Fi at the same time does not work on the test device (PoC-12) | – | – |
 | G11 | Airplane mode on, Bluetooth back on, connect trigger device | No action, no message; event "Airplane mode" | F7 |
 | G12 | Mobile data off, connect trigger device | Notice "Hotspot stays off", hotspot off | F7, PoC-13 |
-| G13 | Stop the service on the PC: `adb shell pkill -f pairspotd`, then connect trigger device | After approx. 25 s problem message "Service not running"; then `start-daemon.cmd` | F5, PoC-10 |
+| G13 | Stop the service on the PC: `adb shell pkill -f pairspotd` (with several devices: `adb -s <serial> shell …`), then connect trigger device | After approx. 25 s problem message "Service not running"; then `start-daemon.cmd` | F5, PoC-10 |
 | G14 | Reboot the phone | After startup, notice "PairSpot service not running"; then `start-daemon.cmd` | F9 |
 | G15 | Run `install.cmd` again (update) | Set up the app again, then G1 works | PoC-15 |
 | G16 | dropped in M1 – defence against foreign apps is covered by unit tests and the binder origin check | – | – |

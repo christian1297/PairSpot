@@ -24,10 +24,10 @@ enum class Alarm(val delayMs: Long) {
     /**
      * Re-arm the network watch when it fired while Wi-Fi still counted as connected. Not at once:
      * while cellular stays a foreground network, re-registering fires immediately and would loop.
-     * The caller passes a growing delay ([io.github.christian1297.pairspot.engine.NetworkRecheck]);
-     * the value here is only the first step.
+     * The caller always passes the delay ([io.github.christian1297.pairspot.engine.NetworkRecheck]:
+     * 15 s, 1 min, 5 min), so there is no default here.
      */
-    NETWORK_REARM(15_000L),
+    NETWORK_REARM(0L),
 
     /**
      * Switching on did not fit into the time budget of an event (it waited behind a long one):

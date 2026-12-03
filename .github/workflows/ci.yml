@@ -46,3 +46,10 @@ jobs:
           Initialize-BuildEnvironment
           .\gradlew.bat --no-daemon :daemon:testDebugUnitTest :app:testDebugUnitTest :daemon:lintDebug :app:lintDebug :app:assembleRelease
           if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+
+      - name: Offline test of the install scripts' device selection
+        # Windows PowerShell 5.1 like on the user's PC (install.cmd runs powershell.exe).
+        shell: powershell
+        run: |
+          .\scripts\test\Test-Devices.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Script tests failed' }

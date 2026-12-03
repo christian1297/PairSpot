@@ -34,14 +34,14 @@ Stop-PairSpotDaemon
 if (Get-InstalledApkPath) {
     Write-Step 'Uninstalling previous version (different throwaway key)'
     $result = Invoke-Adb uninstall $PairSpot.Package
-    if ("$result" -notmatch 'Success') { Stop-WithError "Uninstall failed: $result" }
+    if ("$result" -notmatch 'Success') { Stop-WithError "Uninstall failed: $result $($script:AdbErrors -join ' ')" }
     Write-Ok 'uninstalled'
 }
 
 Write-Step "Installing $($apk.Name)"
 Write-Note 'If the phone shows a Play Protect prompt: confirm it there.'
 $result = Invoke-Adb install $apk.FullName
-if ("$result" -notmatch 'Success') { Stop-WithError "Installation failed: $result" }
+if ("$result" -notmatch 'Success') { Stop-WithError "Installation failed: $result $($script:AdbErrors -join ' ')" }
 Write-Ok 'installed'
 # Remember exactly this APK: start-daemon only starts the daemon from it (see common.ps1).
 (Get-FileHash $apk.FullName -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content $InstalledHashFile -Encoding ascii

@@ -40,7 +40,8 @@ is started once from a Windows PC over USB (ADB), and again after each phone reb
   optional battery threshold, or while the phone is on Wi-Fi (unless you allow it).
 - **Battery friendly.** No background service, no wake locks, no polling while the hotspot is off.
   The battery level is checked once on connect and then only every 10 minutes while PairSpot's own
-  hotspot is running. While Wi-Fi holds the hotspot back, Android reports when Wi-Fi goes away.
+  hotspot is running. While Wi-Fi holds the hotspot back, Android reports when Wi-Fi goes away
+  (if that report comes during a Wi-Fi handover, PairSpot checks again at most three times, then waits).
 - **Bluetooth off means hotspot off.** If you switch Bluetooth off, PairSpot's hotspot goes off immediately.
 - **Quiet notifications.** Switched on, switched off, held back, not switchable: each can be turned off.
   The lock screen only shows "PairSpot", never device names.
@@ -87,7 +88,8 @@ Details are in [SPEC.md](SPEC.md): architecture, protocol, threat model and desi
    and put the `platform-tools` folder next to `install.cmd`. If `adb` is already on your PATH or an
    Android SDK is installed, you can skip this.
 3. On the phone, enable **Developer options → USB debugging** and connect it to the PC. Allow the PC
-   when the phone asks.
+   when the phone asks (tick "Always allow from this computer"). If several phones are connected, the
+   scripts ask which one to use.
 4. Double-click **`install.cmd`**. It checks the APK against `SHA256SUMS`, installs it, and starts the service.
 5. Open PairSpot on the phone and follow the setup.
 
