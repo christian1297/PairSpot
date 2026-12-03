@@ -105,7 +105,7 @@ provenance attestation. With the [GitHub CLI](https://cli.github.com/) you can c
 was built from this repository:
 
 ```powershell
-gh attestation verify pairspot-0.7.1-windows.zip --repo christian1297/PairSpot
+gh attestation verify pairspot-<version>-windows.zip --repo christian1297/PairSpot
 ```
 
 ## Building from source

@@ -1,6 +1,6 @@
 # M1 – Device test (MVP)
 
-Version 0.7.1 is installed and the service is running. USB debugging must stay on (ADR-18).
+Version 0.7.2 is installed and the service is running. USB debugging must stay on (ADR-18).
 
 To restart the service from the PC: `start-daemon.cmd`. To rebuild and reinstall: `install.cmd`.
 
