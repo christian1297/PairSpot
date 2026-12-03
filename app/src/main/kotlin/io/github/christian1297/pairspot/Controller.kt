@@ -10,6 +10,7 @@ import io.github.christian1297.pairspot.data.LastEvent
 import io.github.christian1297.pairspot.engine.Action
 import io.github.christian1297.pairspot.engine.Engine
 import io.github.christian1297.pairspot.engine.Event
+import io.github.christian1297.pairspot.engine.NetworkRecheck
 import io.github.christian1297.pairspot.engine.SkipReason
 import io.github.christian1297.pairspot.system.Alarm
 import io.github.christian1297.pairspot.system.Bluetooth
@@ -39,9 +40,6 @@ object Controller {
     private const val STATUS_WORST_MS = 6_000L
     private const val ON_WORST_MS = 35_000L
     private const val OFF_WORST_MS = 20_000L
-
-    /** Re-arms of the network watch after false triggers, see [watchForWifiLoss]. */
-    private const val MAX_NETWORK_REARMS = 3
 
     private val executor: ExecutorService = Executors.newSingleThreadExecutor { r ->
         Thread(r, "pairspot-controller")
@@ -167,18 +165,23 @@ object Controller {
     }
 
     /**
-     * Arms the one-shot network watch. A false trigger (cellular in the foreground while Wi-Fi is
-     * still the default network, e.g. another app holding cellular) re-arms after a delay, but
-     * only a few times: then PairSpot waits for the next Bluetooth or settings event instead of
-     * waking the phone indefinitely.
+     * Arms the one-shot network watch. If it fires while Wi-Fi still counts as connected - mostly
+     * the handover itself, rarely another app holding cellular - it is re-armed after a growing
+     * delay ([NetworkRecheck]): soon at first, so leaving Wi-Fi is noticed within seconds, then
+     * spaced out, and after a few attempts PairSpot waits for the next Bluetooth or settings event
+     * instead of waking the phone indefinitely. A re-armed watch fires at once if cellular is
+     * still in the foreground, otherwise it waits for the next real change without waking.
      */
     private fun watchForWifiLoss(context: Context, settings: AppSettings, event: Event) {
         if (event != Event.NetworkChanged) {
             settings.networkRearms = 0
             NetworkWatch.arm(context)
-        } else if (settings.networkRearms < MAX_NETWORK_REARMS) {
+            return
+        }
+        val delay = NetworkRecheck.delayMs(settings.networkRearms)
+        if (delay != null) {
             settings.networkRearms++
-            Alarm.NETWORK_REARM.schedule(context)
+            Alarm.NETWORK_REARM.schedule(context, delay)
         } else {
             Log.i(TAG, "Network watch paused after repeated false triggers")
         }

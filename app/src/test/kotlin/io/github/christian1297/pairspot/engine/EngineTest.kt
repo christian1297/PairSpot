@@ -165,4 +165,13 @@ class EngineTest {
         assertEquals(listOf(Action.ContinueBatteryWatch), connected.actions)
         assertTrue(decide(EngineState(), Event.ThresholdChanged).actions.isEmpty())
     }
+
+    @Test
+    fun networkRecheckStartsSoonThenBacksOffAndStops() {
+        assertEquals(15_000L, NetworkRecheck.delayMs(0))
+        assertEquals(60_000L, NetworkRecheck.delayMs(1))
+        assertEquals(300_000L, NetworkRecheck.delayMs(2))
+        assertEquals(null, NetworkRecheck.delayMs(3))
+        assertEquals(null, NetworkRecheck.delayMs(-1))
+    }
 }

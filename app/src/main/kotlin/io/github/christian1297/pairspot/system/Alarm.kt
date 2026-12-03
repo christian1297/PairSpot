@@ -22,11 +22,12 @@ enum class Alarm(val delayMs: Long) {
     BATTERY(10 * 60_000L),
 
     /**
-     * Re-arm the network watch after a false trigger (Wi-Fi still there). Re-registering at once
-     * could loop while cellular is briefly a foreground network in parallel. Kept long so that
-     * such a case cannot wake the phone often.
+     * Re-arm the network watch when it fired while Wi-Fi still counted as connected. Not at once:
+     * while cellular stays a foreground network, re-registering fires immediately and would loop.
+     * The caller passes a growing delay ([io.github.christian1297.pairspot.engine.NetworkRecheck]);
+     * the value here is only the first step.
      */
-    NETWORK_REARM(5 * 60_000L),
+    NETWORK_REARM(15_000L),
 
     /**
      * Switching on did not fit into the time budget of an event (it waited behind a long one):
@@ -34,11 +35,11 @@ enum class Alarm(val delayMs: Long) {
      */
     REEVALUATE(15_000L);
 
-    fun schedule(context: Context) {
+    fun schedule(context: Context, afterMs: Long = delayMs) {
         val intent = pendingIntent(context) ?: return // only null with FLAG_NO_CREATE
         context.getSystemService(AlarmManager::class.java)?.setAndAllowWhileIdle(
             AlarmManager.ELAPSED_REALTIME_WAKEUP,
-            SystemClock.elapsedRealtime() + delayMs,
+            SystemClock.elapsedRealtime() + afterMs,
             intent,
         )
     }

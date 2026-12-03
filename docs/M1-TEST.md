@@ -1,6 +1,6 @@
 # M1 – Device test (MVP)
 
-Version 0.7.2 is installed and the service is running. USB debugging must stay on (ADR-18).
+Version 0.7.3 is installed and the service is running. USB debugging must stay on (ADR-18).
 
 To restart the service from the PC: `start-daemon.cmd`. To rebuild and reinstall: `install.cmd`.
 
@@ -57,7 +57,7 @@ Please report the result for each row briefly (✅ / ❌ + what happened).
 | G6 | Turn the hotspot on **yourself** (Quick Settings), then connect and disconnect the trigger device, wait 90 s | Hotspot stays on; event "Hotspot stays on – not started by PairSpot" | F4 |
 | G7 | Connect another, non-selected BT device | Nothing happens, event unchanged | F2 |
 | G8 | Setting "Switch on even on Wi-Fi" **off**. Phone on Wi-Fi, connect trigger device | Hotspot stays off; event "connected to Wi-Fi" | F6 |
-| G9 | Then leave Wi-Fi or turn Wi-Fi off (trigger device stays connected), also with screen off | Hotspot on ≤ 15 s after Wi-Fi loss | F6, PoC-11 |
+| G9 | Then leave Wi-Fi or turn Wi-Fi off (trigger device stays connected), also with screen off; also walk slowly out of Wi-Fi range | Hotspot on ≤ 15 s after Wi-Fi loss; if the watch fired during the handover, at the latest about 30 s (re-check, ADR-21) | F6, PoC-11 |
 | G21 | Setting "Switch on even on Wi-Fi" **on**. Phone on Wi-Fi, connect trigger device; disconnect later | Hotspot on, Wi-Fi is disconnected. After turning off: does Wi-Fi reconnect by itself? | F6 |
 | G10 | dropped – hotspot and Wi-Fi at the same time does not work on the test device (PoC-12) | – | – |
 | G11 | Airplane mode on, Bluetooth back on, connect trigger device | No action, no message; event "Airplane mode" | F7 |

@@ -147,3 +147,17 @@ sealed interface Action {
 enum class SkipReason { AUTOMATION_OFF, AIRPLANE_MODE, WIFI_CONNECTED, MOBILE_DATA_OFF, BATTERY_LOW }
 
 data class Decision(val state: EngineState, val actions: List<Action> = emptyList())
+
+/**
+ * Waiting for Wi-Fi to go away (SPEC ADR-21): the one-shot network watch reports cellular as a
+ * foreground network, but Wi-Fi still counts as connected. Usually that is the moment of the
+ * handover itself (both networks are briefly up, or Wi-Fi is weak but not yet gone), so the first
+ * re-check comes soon; later ones are spaced out so that a real false trigger (another app holding
+ * cellular while Wi-Fi stays) wakes the phone only a few times.
+ */
+object NetworkRecheck {
+    private val delaysMs = longArrayOf(15_000L, 60_000L, 5 * 60_000L)
+
+    /** Delay before re-check number [attempt] (0-based), or null when PairSpot stops waiting. */
+    fun delayMs(attempt: Int): Long? = delaysMs.getOrNull(attempt)
+}
