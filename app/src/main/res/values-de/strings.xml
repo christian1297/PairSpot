@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Benachrichtigungskanäle -->
+    <string name="channel_problems">Probleme</string>
+    <string name="channel_hints">Hinweise</string>
+    <string name="channel_on">Hotspot eingeschaltet</string>
+    <string name="channel_off">Hotspot ausgeschaltet</string>
+
+    <!-- Benachrichtigungen -->
+    <string name="notif_problem_title">Hotspot nicht geschaltet</string>
+    <string name="notif_daemon_title">PairSpot-Dienst</string>
+    <string name="notif_daemon_missing">Der Dienst läuft nicht. Er muss über ADB neu gestartet werden.</string>
+    <string name="notif_daemon_outdated">Der Dienst ist veraltet. Er muss über ADB neu gestartet werden.</string>
+    <string name="notif_off_daemon_missing">Hotspot nicht ausgeschaltet, weil der Dienst nicht läuft. Der Dienst muss über ADB neu gestartet werden.</string>
+    <string name="notif_tether_error">Android hat das Einschalten abgelehnt (Fehler %1$d).</string>
+    <string name="notif_off_error">Android hat das Ausschalten abgelehnt (Fehler %1$d).</string>
+    <string name="notif_on">Hotspot eingeschaltet</string>
+    <string name="notif_on_with_device">Hotspot eingeschaltet für %1$s</string>
+    <string name="notif_off">Hotspot ausgeschaltet</string>
+    <string name="notif_off_with_device">Hotspot ausgeschaltet, %1$s getrennt</string>
+    <string name="notif_off_bluetooth">Hotspot ausgeschaltet, Bluetooth ist aus</string>
+    <string name="notif_off_battery">Hotspot ausgeschaltet, Akkustand unter %1$d %%</string>
+    <string name="notif_data_off_title">Hotspot bleibt aus</string>
+    <string name="notif_data_off_text">Mobile Daten sind ausgeschaltet.</string>
+    <string name="notif_battery_title">Hotspot bleibt aus</string>
+    <string name="notif_battery_text">Akkustand unter %1$d %%.</string>
+    <string name="notif_boot_title">PairSpot-Dienst läuft nicht</string>
+    <string name="notif_boot_text">Der Dienst muss über ADB neu gestartet werden.</string>
+
+    <!-- Einrichtung -->
+    <string name="setup_step">Schritt %1$d von %2$d</string>
+    <string name="setup_welcome_title">PairSpot</string>
+    <string name="setup_welcome_text">PairSpot schaltet den mobilen Hotspot ein, wenn sich ein gewähltes Bluetooth-Gerät verbindet. Nach dem Trennen des letzten Geräts wird er nach etwa einer Minute ausgeschaltet. Ein von Hand eingeschalteter Hotspot bleibt unberührt.\n\nGeschaltet wird über einen Dienst, der per USB-Debugging vom PC gestartet wird.</string>
+    <string name="setup_bt_title">Auslösegeräte</string>
+    <string name="setup_bt_text">Für die Liste der gekoppelten Geräte und das Erkennen von Verbindungen ist der Zugriff auf Geräte in der Nähe nötig. Es wird nicht gesucht und kein Standort verwendet.</string>
+    <string name="setup_notif_title">Benachrichtigungen</string>
+    <string name="setup_notif_text">Benachrichtigungen melden Fehler und bestätigen das Einschalten.</string>
+    <string name="setup_daemon_title">Dienst starten</string>
+    <string name="setup_daemon_text">Handy per USB mit dem PC verbinden, USB-Debugging einschalten und start-daemon ausführen. USB-Debugging danach eingeschaltet lassen, sonst endet der Dienst.</string>
+    <string name="permission_granted">Zugriff erlaubt</string>
+    <string name="permission_denied_hint">Zugriff verweigert. Er kann in den App-Einstellungen erlaubt werden.</string>
+    <string name="no_bonded_devices">Keine gekoppelten Geräte. Geräte werden in den Bluetooth-Einstellungen gekoppelt.</string>
+
+    <!-- Knöpfe -->
+    <string name="button_next">Weiter</string>
+    <string name="button_back">Zurück</string>
+    <string name="button_grant">Zugriff erlauben</string>
+    <string name="button_finish">Fertig</string>
+    <string name="button_check_again">Erneut prüfen</string>
+    <string name="button_save">Speichern</string>
+    <string name="button_cancel">Abbrechen</string>
+    <string name="button_edit">Bearbeiten</string>
+    <string name="button_open">Öffnen</string>
+    <string name="button_refresh">Aktualisieren</string>
+    <string name="button_search">Suchen</string>
+    <string name="button_app_settings">App-Einstellungen öffnen</string>
+    <string name="button_on">Hotspot an</string>
+    <string name="button_off">Hotspot aus</string>
+
+    <!-- Statuskarte -->
+    <string name="hero_checking">Dienst wird geprüft</string>
+    <string name="hero_service_missing">Dienst läuft nicht</string>
+    <string name="hero_service_missing_text">Der Dienst muss über ADB neu gestartet werden.</string>
+    <string name="hero_service_outdated">Dienst veraltet</string>
+    <string name="hero_service_outdated_text">Der Dienst muss über ADB neu gestartet werden.</string>
+    <string name="hero_on">Hotspot an</string>
+    <string name="hero_on_owned">Von PairSpot eingeschaltet. Geht nach dem Trennen aus.</string>
+    <string name="hero_on_manual">Von Hand eingeschaltet. PairSpot schaltet ihn nicht aus.</string>
+    <string name="hero_automation_off">Automatik aus</string>
+    <string name="hero_automation_off_text">Der Hotspot wird nicht geschaltet.</string>
+    <string name="hero_off">Hotspot aus</string>
+    <string name="hero_connected_off">%1$s ist verbunden. Der Grund steht unter Letztes Ereignis.</string>
+    <string name="hero_ready">Bereit</string>
+    <string name="hero_ready_text">Der Hotspot wird automatisch geschaltet.</string>
+    <string name="hero_no_triggers">Kein Auslösegerät</string>
+    <string name="hero_no_triggers_text">Unter Auslösegeräte ein Gerät wählen.</string>
+    <string name="service_checking">Dienst wird geprüft</string>
+    <string name="service_running_long">Dienst läuft</string>
+    <string name="refreshed">Status aktualisiert</string>
+    <string name="hero_bluetooth_off">Bluetooth aus</string>
+    <string name="hero_bluetooth_off_text">Ohne Bluetooth werden keine Auslösegeräte erkannt.</string>
+    <string name="bluetooth_off_setup">Bluetooth ist ausgeschaltet. Die gekoppelten Geräte werden erst nach dem Einschalten angezeigt.</string>
+    <string name="button_bluetooth_on">Bluetooth einschalten</string>
+
+    <!-- Warnungen -->
+    <string name="warn_bt_title">Bluetooth-Zugriff fehlt</string>
+    <string name="warn_bt_text">Ohne Zugriff auf Geräte in der Nähe werden keine Verbindungen erkannt.</string>
+    <string name="warn_hibernation_title">App-Pausierung aktiv</string>
+    <string name="warn_hibernation_text">Android entzieht ungenutzten Apps nach einigen Monaten die Berechtigungen. Dafür „App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.</string>
+
+    <!-- Hauptbildschirm -->
+    <string name="automation">Automatischer Hotspot</string>
+    <string name="triggers_title">Auslösegeräte</string>
+    <string name="trigger_connected">Verbunden</string>
+    <string name="trigger_not_connected">Nicht verbunden</string>
+    <string name="triggers_none">Kein Gerät gewählt</string>
+    <string name="device_unnamed">Gerät ohne Namen</string>
+    <string name="device_not_paired">Nicht mehr gekoppelt</string>
+    <string name="search_hint">Gerät suchen</string>
+    <string name="search_no_match">Kein passendes Gerät.</string>
+    <plurals name="selected_count">
+        <item quantity="one">%1$d Gerät gewählt</item>
+        <item quantity="other">%1$d Geräte gewählt</item>
+    </plurals>
+    <string name="last_event_title">Letztes Ereignis</string>
+    <string name="last_event_none">Noch kein Ereignis</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="disconnect_wifi">Auch im WLAN einschalten</string>
+    <string name="disconnect_wifi_hint">Trennt dafür die Verbindung. Sonst wartet der Hotspot, bis sie endet.</string>
+    <string name="battery_threshold">Akku-Schwelle</string>
+    <string name="battery_threshold_hint">Unter diesem Akkustand bleibt der Hotspot aus oder wird ausgeschaltet.</string>
+    <string name="battery_choice_off">Aus</string>
+    <string name="battery_choice">%1$d %%</string>
+    <string name="notifications_title">Benachrichtigungen</string>
+    <string name="notify_hint">Benachrichtigen, wenn der Hotspot:</string>
+    <string name="notify_on">eingeschaltet wird</string>
+    <string name="notify_off">ausgeschaltet wird</string>
+    <string name="notify_hints">aus bleibt</string>
+    <string name="notify_errors">nicht schaltbar ist</string>
+    <string name="notifications_blocked">Benachrichtigungen sind blockiert. Fehler werden nicht gemeldet.</string>
+    <string name="manual_title">Manuell schalten</string>
+    <string name="manual_hint">Schaltet den Hotspot direkt über den Dienst. Ausschalten ist nur möglich, wenn PairSpot ihn eingeschaltet hat.</string>
+    <string name="about_version">Version %1$s</string>
+
+    <!-- Ergebnis manuell schalten -->
+    <string name="test_waiting">Warte auf Dienst</string>
+    <string name="result_ok">Erledigt</string>
+    <string name="result_not_owned">Abgelehnt. Der Hotspot wurde nicht von PairSpot eingeschaltet.</string>
+    <string name="result_rate_limited">Abgelehnt. Zwischen zwei Schaltvorgängen liegen mindestens 3 Sekunden.</string>
+    <string name="result_tether_error">Android-Fehler %1$d</string>
+    <string name="result_bad_version">Dienst veraltet. Er muss über ADB neu gestartet werden.</string>
+    <string name="result_unknown">Unbekanntes Ergebnis %1$d</string>
+    <string name="result_unreachable">Dienst nicht erreichbar</string>
+
+    <!-- Ereignisse (%1$s = Gerätename, %2$d = Fehlercode) -->
+    <string name="event_device_unknown">unbekanntes Gerät</string>
+    <string name="event_hotspot_on">Hotspot eingeschaltet (%1$s)</string>
+    <string name="event_hotspot_already_on">Hotspot war bereits an (%1$s)</string>
+    <string name="event_hotspot_off">Hotspot ausgeschaltet (%1$s getrennt)</string>
+    <string name="event_hotspot_off_bluetooth">Hotspot ausgeschaltet (Bluetooth aus)</string>
+    <string name="event_hotspot_off_battery">Hotspot ausgeschaltet (Akkustand niedrig)</string>
+    <string name="event_off_not_owned">Hotspot bleibt an, weil er nicht von PairSpot eingeschaltet wurde</string>
+    <string name="event_skipped_automation">Nicht eingeschaltet, Automatik aus (%1$s)</string>
+    <string name="event_skipped_airplane">Nicht eingeschaltet, Flugmodus (%1$s)</string>
+    <string name="event_skipped_wifi">Nicht eingeschaltet, WLAN verbunden (%1$s)</string>
+    <string name="event_skipped_data">Nicht eingeschaltet, mobile Daten aus (%1$s)</string>
+    <string name="event_skipped_battery">Nicht eingeschaltet, Akkustand zu niedrig (%1$s)</string>
+    <string name="event_error_daemon_missing">Fehler, Dienst läuft nicht (%1$s)</string>
+    <string name="event_error_daemon_outdated">Fehler, Dienst veraltet (%1$s)</string>
+    <string name="event_error_tether">Fehler %2$d beim Einschalten (%1$s)</string>
+    <string name="event_error_off">Fehler %2$d beim Ausschalten (%1$s)</string>
+
+    <!-- Hilfeseite -->
+    <string name="button_help">So funktioniert PairSpot</string>
+    <string name="button_licenses">Open-Source-Lizenzen</string>
+    <string name="help_what_title">Was PairSpot macht</string>
+    <string name="help_what_text">PairSpot schaltet den mobilen Hotspot ein, sobald sich eines der gewählten Bluetooth-Geräte verbindet. Etwa eine Minute nachdem sich das letzte dieser Geräte getrennt hat, schaltet PairSpot den Hotspot wieder aus. Wird Bluetooth ausgeschaltet, geht der Hotspot sofort aus.\n\nPairSpot schaltet nur einen Hotspot aus, den es selbst eingeschaltet hat. Ein von Hand eingeschalteter Hotspot bleibt unberührt.</string>
+    <string name="help_conditions_title">Wann der Hotspot aus bleibt</string>
+    <string name="help_conditions_text">Der Hotspot wird nicht eingeschaltet, wenn die Automatik aus ist, der Flugmodus an ist, mobile Daten aus sind oder der Akkustand unter der eingestellten Schwelle liegt. Bei bestehender WLAN-Verbindung wird er nur eingeschaltet, wenn das in den Einstellungen erlaubt ist. Android trennt dann das WLAN.\n\nIst eine Akkuschwelle gesetzt, wird der Akkustand geprüft, wenn sich ein Gerät verbindet. Solange PairSpot den Hotspot eingeschaltet hält, prüft es etwa alle zehn Minuten erneut und schaltet den Hotspot unter der Schwelle aus. Er bleibt dann aus, bis sich wieder ein Gerät verbindet. Bei ausgeschaltetem Hotspot weckt PairSpot das Handy dafür nicht.</string>
+    <string name="help_service_title">Der Dienst</string>
+    <string name="help_service_text">Apps können den Hotspot nicht selbst schalten. Dafür ist eine Berechtigung nötig, die Android nur dem System und dem Shell-Benutzer des USB-Debuggings (ADB) gibt. PairSpot nutzt deshalb einen kleinen Dienst, der einmalig vom PC aus mit dem Skript start-daemon.cmd gestartet wird.\n\nDer Dienst läuft als Prozess pairspotd unter dem Shell-Benutzer, nicht als root. Sein Code wird nur aus der installierten PairSpot-App geladen, nie aus einem beschreibbaren Ordner. Er nimmt nur die Befehle Ein, Aus und Status an, und nur von dieser App, geprüft über ihr Signaturzertifikat. Die App prüft umgekehrt, dass sie mit dem Shell-Benutzer spricht.</string>
+    <string name="help_restart_title">Wann der Dienst neu gestartet werden muss</string>
+    <string name="help_restart_text">Der Dienst endet bei einem Neustart des Handys und wenn USB-Debugging ausgeschaltet wird. Nach einem App-Update muss er ebenfalls neu gestartet werden. PairSpot zeigt dann eine Meldung. Das Handy mit dem PC verbinden und start-daemon.cmd erneut ausführen.\n\nUSB-Debugging muss eingeschaltet bleiben.</string>
+    <string name="help_privacy_title">Datenschutz</string>
+    <string name="help_privacy_text">PairSpot hat keinen Internetzugriff und nutzt keinen Standort. Einstellungen und die gewählten Geräte werden nur auf diesem Handy gespeichert und sind von Sicherungen ausgenommen.</string>
+
+    <!-- Lizenzseite -->
+    <string name="licenses_intro">PairSpot nutzt die folgenden Open-Source-Komponenten. Sie stehen unter der Apache License, Version 2.0, deren vollständiger Text folgt. PairSpot selbst steht unter der MIT-Lizenz.</string>
+    <string name="licenses_components">AndroidX-Bibliotheken, darunter Activity, Compose und Material 3 (The Android Open Source Project)
+Kotlin-Standardbibliothek, kotlinx.coroutines, kotlinx.serialization und JetBrains-Annotationen (JetBrains)
+Guava ListenableFuture (Google)
+JSpecify-Annotationen (The JSpecify Authors)
+Material-Symbole (Google)</string>
+</resources>

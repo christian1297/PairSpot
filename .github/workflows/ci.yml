@@ -1,0 +1,48 @@
+# Build, unit tests and lint for every push and pull request. Read-only, no secrets.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Windows like the local build: the build scripts are PowerShell and use the Windows SDK tools.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install Android SDK components
+        shell: pwsh
+        run: |
+          $sdkmanager = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
+          (1..20 | ForEach-Object { 'y' }) | & $sdkmanager --licenses
+          & $sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0' 'platform-tools'
+          if ($LASTEXITCODE -ne 0) { throw 'sdkmanager failed' }
+
+      - name: Unit tests, lint, release build
+        shell: pwsh
+        run: |
+          . .\scripts\common.ps1
+          Initialize-BuildEnvironment
+          .\gradlew.bat --no-daemon :daemon:testDebugUnitTest :app:testDebugUnitTest :daemon:lintDebug :app:lintDebug :app:assembleRelease
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The daemon needs no manifest entries: it does not run as an app component,
+     but via app_process under the shell UID. -->
+<manifest />

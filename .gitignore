@@ -1,0 +1,24 @@
+# Private - does not belong in the repository
+*BRIEFING*.md
+
+# Build
+.gradle/
+.kotlin/
+build/
+dist/
+captures/
+
+# Local configuration and OS files
+local.properties
+.idea/
+.vscode/
+.claude/
+*.iml
+Thumbs.db
+.DS_Store
+
+# Keys (generated and deleted per build anyway)
+*.jks
+*.keystore
+*.p12
+keystore.properties

@@ -1,0 +1,17 @@
+# Suggests updates as pull requests; nothing is merged automatically. A cooldown keeps brand-new
+# releases out until they have been public for a while.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14

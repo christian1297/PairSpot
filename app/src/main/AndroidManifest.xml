@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permissions per SPEC 2.7. No others without approval. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- List paired devices, receive ACL broadcasts -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Problems and a short success message -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Detect Wi-Fi blocking switching on (SPEC F6) and network changes -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Hint after reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PairSpot">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Exported so the daemon (shell UID 2000) can hand over the binder.
+             call() rejects any other UID; otherwise the provider offers nothing. -->
+        <provider
+            android:name=".DaemonBinderProvider"
+            android:authorities="io.github.christian1297.pairspot.daemon"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
+
+        <!-- Protected system broadcasts; exported because the system sends them. -->
+        <receiver
+            android:name=".receiver.BtReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+                <!-- Detect Bluetooth off -->
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED" />
+                <action android:name="android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED" />
+                <action android:name="android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Only reachable via own PendingIntents -->
+        <receiver
+            android:name=".receiver.NetworkReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".receiver.AlarmReceiver"
+            android:exported="false" />
+    </application>
+</manifest>
