@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # BoringSSL for the Starter (pinned commit, SPEC 2.8.8)
+          submodules: true
 
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
@@ -36,7 +38,7 @@ jobs:
         run: |
           $sdkmanager = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
           (1..20 | ForEach-Object { 'y' }) | & $sdkmanager --licenses
-          & $sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0' 'platform-tools'
+          & $sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0' 'platform-tools' 'ndk;30.0.16248370' 'cmake;4.1.2'
           if ($LASTEXITCODE -ne 0) { throw 'sdkmanager failed' }
 
       - name: Unit tests, lint, release build
@@ -44,7 +46,7 @@ jobs:
         run: |
           . .\scripts\common.ps1
           Initialize-BuildEnvironment
-          .\gradlew.bat --no-daemon :daemon:testDebugUnitTest :app:testDebugUnitTest :daemon:lintDebug :app:lintDebug :app:assembleRelease
+          .\gradlew.bat --no-daemon :daemon:testDebugUnitTest :app:testDebugUnitTest :starter:testDebugUnitTest :daemon:lintDebug :app:lintDebug :starter:lintDebug :app:assembleRelease :starter:assembleRelease
           if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 
       - name: Offline test of the install scripts' device selection

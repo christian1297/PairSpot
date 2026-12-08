@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PairSpot Starter</string>
+
+    <!-- Pairing notification (only while pairing, ADR-31) -->
+    <string name="channel_pairing">Pairing</string>
+    <string name="notif_pairing_title">Pair the Starter</string>
+    <string name="notif_pairing_text">Tap \"Pair device with pairing code\" and enter the code here.</string>
+    <string name="notif_pairing_input">Pairing code (6 digits)</string>
+    <string name="notif_pairing_action">Enter code</string>
+    <string name="notif_pairing_busy">Pairing …</string>
+    <string name="notif_pairing_done">Paired. Go back to the Starter.</string>
+    <string name="notif_pairing_failed">Pairing failed. Please check the code and enter it again.</string>
+    <string name="notif_pairing_bad_code">Please enter 6 digits.</string>
+    <string name="notif_pairing_no_dialog">No pairing dialog found. Is it still open?</string>
+    <string name="notif_pairing_restart">Please start pairing again in the Starter.</string>
+
+    <!-- Main screen -->
+    <string name="requirements_title">Requirements</string>
+    <string name="status_usb">USB debugging</string>
+    <string name="status_pairspot">PairSpot</string>
+    <string name="status_pairing">Pairing</string>
+    <string name="status_wd">Wireless debugging</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="pairspot_ok">Installed</string>
+    <string name="pairspot_missing">Missing</string>
+    <string name="pairspot_foreign">Different key</string>
+    <string name="paired">Paired</string>
+    <string name="not_paired">Not yet</string>
+    <string name="pairing_expired">Expired</string>
+
+    <string name="action_title">Action needed</string>
+    <string name="act_usb">USB debugging has to be on. Please switch it on in the developer options.</string>
+    <string name="act_pairspot_missing">PairSpot is missing. Please install it from the same release.</string>
+    <string name="act_pairspot_foreign">PairSpot and the Starter have to come from the same release. Please reinstall both.</string>
+    <string name="act_pairing_expired">Android no longer knows the pairing. Please pair again.</string>
+
+    <string name="pair_title">Pairing</string>
+    <string name="pair_step_1">Tap \"Pair\" below.</string>
+    <string name="pair_step_2">Switch on \"Wireless debugging\" and choose \"Pair device with pairing code\".</string>
+    <string name="pair_step_3">Enter the code in the notification.</string>
+    <string name="pair_button">Pair</string>
+    <string name="start_button">Start service</string>
+    <string name="restart_button">Restart service</string>
+    <string name="service_title">Service</string>
+    <string name="status_service">PairSpot service</string>
+    <string name="service_running">Running</string>
+    <string name="service_stopped">Off</string>
+    <string name="service_unknown">Unknown</string>
+    <string name="start_hint_wd_on">\"Wireless debugging\" stays on afterwards.</string>
+    <string name="start_hint_wd_off">Afterwards the Starter switches \"Wireless debugging\" off again.</string>
+    <string name="waiting_for_wd">Please switch on \"Wireless debugging\" and come back. This only works on Wi‑Fi. Without Wi‑Fi, please start from a PC.</string>
+    <string name="open_wd">Open settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="busy_searching">Looking for \"Wireless debugging\" …</string>
+    <string name="busy_auth">Waiting for unlock …</string>
+    <string name="busy_starting">Starting service …</string>
+    <string name="busy_key">Creating key …</string>
+    <string name="open_pairspot">Open PairSpot</string>
+    <string name="last_result">Last: %1$s</string>
+
+    <!-- Authentication -->
+    <string name="auth_title">Start service</string>
+    <string name="auth_subtitle">Unlocking releases the key for 15 seconds.</string>
+
+    <!-- Results -->
+    <string name="result_started">Service started.</string>
+    <string name="result_replaced">Service restarted.</string>
+    <string name="result_wd_off">\"Wireless debugging\" is off again.</string>
+    <string name="result_wd_still_on">\"Wireless debugging\" is still on. Please switch it off yourself.</string>
+    <string name="result_not_confirmed">PairSpot does not report the service. Please start again or start it from the PC.</string>
+    <string name="result_no_service">\"Wireless debugging\" not reachable. Is it on and the phone on Wi‑Fi?</string>
+    <string name="result_key_rejected">Android no longer knows the pairing. Please pair again.</string>
+    <string name="result_not_authenticated">Unlock cancelled. Nothing started.</string>
+    <string name="result_hash_mismatch">PairSpot changed during the start. Nothing started.</string>
+    <string name="result_daemon_not_up">The service did not start. Please start it from the PC; the script shows the details.</string>
+    <string name="result_failed">Start interrupted (%1$s). Please try again.</string>
+
+    <string name="msg_check_status">Not possible right now. Please check the requirements.</string>
+    <string name="msg_no_settings">Developer options cannot be opened.</string>
+    <string name="msg_notifications_denied">The Starter needs notifications for pairing.</string>
+    <string name="msg_local_network_denied">The Starter needs access to the local network to find \"Wireless debugging\".</string>
+    <string name="msg_key_failed">Key not created. This needs a screen lock.</string>
+    <string name="msg_pairing_running">Pairing is still running. Please wait a moment.</string>
+    <string name="msg_pairing_deleted">Pairing deleted. Please also remove the entry under \"Paired devices\".</string>
+
+    <!-- Help and footer -->
+    <string name="back">Back</string>
+    <string name="help_button">How the Starter works</string>
+    <string name="help_what_title">What does the Starter do?</string>
+    <string name="help_what_text">After each restart of the phone, the PairSpot service has to be started again. Usually this is done from a PC. The Starter does it without a PC, over \"Wireless debugging\". It only sends one fixed start command.</string>
+    <string name="help_needs_title">What do I need?</string>
+    <string name="help_needs_text">USB debugging stays on and the phone is on Wi‑Fi. If \"Wireless debugging\" is off, the Starter asks you to switch it on and switches it off again after the start.</string>
+    <string name="help_pair_title">When do I pair again?</string>
+    <string name="help_pair_text">After each update and after 7 days without a start. The Starter notices and tells you.</string>
+    <string name="help_safety_title">Safety</string>
+    <string name="help_safety_text">The key is stored in the phone\'s security hardware. It can only be used for 15 seconds after unlocking. The Starter only starts a PairSpot signed with the same key and checks the file right before the start.</string>
+    <string name="forget_title">Delete pairing</string>
+    <string name="forget_text">Deletes the Starter\'s key. Afterwards remove the entry \"pairspot-starter@phone\" under \"Paired devices\".</string>
+    <string name="forget_button">Delete pairing</string>
+    <string name="forget_confirm">The Starter can only start the service again after pairing again.</string>
+    <string name="forget_yes">Delete</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Licenses -->
+    <string name="licenses_title">Open source licenses</string>
+    <string name="licenses_intro">The Starter uses these components under the Apache License 2.0.</string>
+    <string name="licenses_components">AndroidX with Activity, Compose, Material 3 and Lifecycle (The Android Open Source Project)\nKotlin standard library, kotlinx.coroutines, kotlinx.serialization and JetBrains annotations (JetBrains)\nGuava ListenableFuture (The Guava Authors)\nJSpecify (The JSpecify Authors)\nBoringSSL with fiat-crypto (Google, the BoringSSL and fiat-crypto authors)\nADB pairing and connection, written from the AOSP adb sources (The Android Open Source Project)\nMaterial icons (Google)</string>
+</resources>

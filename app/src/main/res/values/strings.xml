@@ -164,6 +164,8 @@
     <string name="help_service_text">Apps cannot switch the hotspot themselves. This requires a permission that Android only grants to the system and to the shell user of USB debugging (ADB). PairSpot therefore uses a small service that is started once from a PC with the script start-daemon.cmd.\n\nThe service runs as process pairspotd under the shell user, not as root. Its code is loaded only from the installed PairSpot app, never from a writable folder. It accepts only the commands on, off and status, and only from this app, verified by its signing certificate. The app in turn checks that it is talking to the shell user.</string>
     <string name="help_restart_title">When the service must be restarted</string>
     <string name="help_restart_text">The service ends when the phone restarts and when USB debugging is switched off. After an app update it must be restarted as well. PairSpot then shows a message. Connect the phone to the PC and run start-daemon.cmd again.\n\nUSB debugging must stay switched on.</string>
+    <string name="help_starter_title">Starting without a PC</string>
+    <string name="help_starter_text">The optional PairSpot Starter app from the same release can also start the service without a PC, over \"Wireless debugging\" on your home Wi-Fi. It is paired with Android once and asks for your fingerprint or PIN before every start. Starting from a PC remains the recommended way. Details are in the README.</string>
     <string name="help_privacy_title">Privacy</string>
     <string name="help_privacy_text">PairSpot has no internet access and does not use location. Settings and the chosen devices are stored only on this phone and are excluded from backups.</string>
 

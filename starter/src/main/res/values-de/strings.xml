@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kopplungs-Benachrichtigung (nur während des Koppelns, ADR-31) -->
+    <string name="channel_pairing">Koppeln</string>
+    <string name="notif_pairing_title">Starter koppeln</string>
+    <string name="notif_pairing_text">Tippe auf „Gerät über Kopplungscode koppeln“ und gib den Code hier ein.</string>
+    <string name="notif_pairing_input">Kopplungscode (6 Ziffern)</string>
+    <string name="notif_pairing_action">Code eingeben</string>
+    <string name="notif_pairing_busy">Kopple …</string>
+    <string name="notif_pairing_done">Gekoppelt. Zurück zum Starter.</string>
+    <string name="notif_pairing_failed">Koppeln fehlgeschlagen. Bitte Code prüfen und neu eingeben.</string>
+    <string name="notif_pairing_bad_code">Bitte 6 Ziffern eingeben.</string>
+    <string name="notif_pairing_no_dialog">Kein Kopplungsdialog gefunden. Ist er noch offen?</string>
+    <string name="notif_pairing_restart">Bitte das Koppeln im Starter neu beginnen.</string>
+
+    <!-- Hauptseite -->
+    <string name="requirements_title">Voraussetzungen</string>
+    <string name="status_usb">USB-Debugging</string>
+    <string name="status_pairspot">PairSpot</string>
+    <string name="status_pairing">Kopplung</string>
+    <string name="status_wd">Debugging über WLAN</string>
+    <string name="on">An</string>
+    <string name="off">Aus</string>
+    <string name="pairspot_ok">Installiert</string>
+    <string name="pairspot_missing">Fehlt</string>
+    <string name="pairspot_foreign">Anderer Schlüssel</string>
+    <string name="paired">Gekoppelt</string>
+    <string name="not_paired">Noch nicht</string>
+    <string name="pairing_expired">Abgelaufen</string>
+
+    <string name="action_title">Handlungsbedarf</string>
+    <string name="act_usb">USB-Debugging muss an sein. Bitte in den Entwickleroptionen einschalten.</string>
+    <string name="act_pairspot_missing">PairSpot fehlt. Bitte aus demselben Release installieren.</string>
+    <string name="act_pairspot_foreign">PairSpot und Starter müssen aus demselben Release stammen. Bitte beide neu installieren.</string>
+    <string name="act_pairing_expired">Android kennt die Kopplung nicht mehr. Bitte neu koppeln.</string>
+
+    <string name="pair_title">Koppeln</string>
+    <string name="pair_step_1">Unten auf „Koppeln“ tippen.</string>
+    <string name="pair_step_2">„Debugging über WLAN“ einschalten und „Gerät über Kopplungscode koppeln“ wählen.</string>
+    <string name="pair_step_3">Den Code in die Benachrichtigung eingeben.</string>
+    <string name="pair_button">Koppeln</string>
+    <string name="start_button">Dienst starten</string>
+    <string name="restart_button">Dienst neu starten</string>
+    <string name="service_title">Dienst</string>
+    <string name="status_service">PairSpot Dienst</string>
+    <string name="service_running">Läuft</string>
+    <string name="service_stopped">Aus</string>
+    <string name="service_unknown">Unbekannt</string>
+    <string name="start_hint_wd_on">„Debugging über WLAN“ bleibt danach an.</string>
+    <string name="start_hint_wd_off">Danach schaltet der Starter „Debugging über WLAN“ wieder aus.</string>
+    <string name="waiting_for_wd">Bitte „Debugging über WLAN“ einschalten und zurückkommen. Das geht nur im WLAN. Ohne WLAN bitte per PC starten.</string>
+    <string name="open_wd">Einstellungen öffnen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="busy_searching">Suche „Debugging über WLAN“ …</string>
+    <string name="busy_auth">Warte auf Entsperren …</string>
+    <string name="busy_starting">Starte Dienst …</string>
+    <string name="busy_key">Erzeuge Schlüssel …</string>
+    <string name="open_pairspot">PairSpot öffnen</string>
+    <string name="last_result">Zuletzt: %1$s</string>
+
+    <!-- Entsperren -->
+    <string name="auth_title">Dienst starten</string>
+    <string name="auth_subtitle">Entsperren gibt den Schlüssel für 15 Sekunden frei.</string>
+
+    <!-- Ergebnisse -->
+    <string name="result_started">Dienst gestartet.</string>
+    <string name="result_replaced">Dienst neu gestartet.</string>
+    <string name="result_wd_off">„Debugging über WLAN“ ist wieder aus.</string>
+    <string name="result_wd_still_on">„Debugging über WLAN“ ist noch an. Bitte selbst ausschalten.</string>
+    <string name="result_not_confirmed">PairSpot meldet den Dienst nicht. Bitte erneut starten oder per PC starten.</string>
+    <string name="result_no_service">„Debugging über WLAN“ nicht erreichbar. Ist es an und das Handy im WLAN?</string>
+    <string name="result_key_rejected">Android kennt die Kopplung nicht mehr. Bitte neu koppeln.</string>
+    <string name="result_not_authenticated">Entsperren abgebrochen. Nichts gestartet.</string>
+    <string name="result_hash_mismatch">PairSpot hat sich beim Start geändert. Nichts gestartet.</string>
+    <string name="result_daemon_not_up">Der Dienst ist nicht gestartet. Bitte per PC starten, das Skript zeigt die Details.</string>
+    <string name="result_failed">Start abgebrochen (%1$s). Bitte erneut versuchen.</string>
+
+    <string name="msg_check_status">Gerade nicht möglich. Bitte die Voraussetzungen prüfen.</string>
+    <string name="msg_no_settings">Entwickleroptionen lassen sich nicht öffnen.</string>
+    <string name="msg_notifications_denied">Zum Koppeln braucht der Starter Benachrichtigungen.</string>
+    <string name="msg_local_network_denied">Der Starter braucht Zugriff auf das lokale Netzwerk, um „Debugging über WLAN“ zu finden.</string>
+    <string name="msg_key_failed">Schlüssel nicht erzeugt. Dafür ist eine Displaysperre nötig.</string>
+    <string name="msg_pairing_running">Die Kopplung läuft noch. Bitte kurz warten.</string>
+    <string name="msg_pairing_deleted">Kopplung gelöscht. Bitte auch den Eintrag unter „Gekoppelte Geräte“ entfernen.</string>
+
+    <!-- Hilfe und Fußzeile -->
+    <string name="back">Zurück</string>
+    <string name="help_button">So funktioniert der Starter</string>
+    <string name="help_what_title">Was macht der Starter?</string>
+    <string name="help_what_text">Nach jedem Neustart des Handys muss der Dienst von PairSpot neu starten. Normal geht das per PC. Der Starter erledigt das ohne PC über „Debugging über WLAN“. Er sendet dabei nur einen festen Startbefehl.</string>
+    <string name="help_needs_title">Was brauche ich?</string>
+    <string name="help_needs_text">USB-Debugging bleibt an und das Handy ist im WLAN. Ist „Debugging über WLAN“ aus, bittet dich der Starter, es einzuschalten, und schaltet es nach dem Start wieder aus.</string>
+    <string name="help_pair_title">Wann neu koppeln?</string>
+    <string name="help_pair_text">Nach jedem Update und nach 7 Tagen ohne Start. Der Starter merkt das und sagt Bescheid.</string>
+    <string name="help_safety_title">Sicherheit</string>
+    <string name="help_safety_text">Der Schlüssel liegt in der Sicherheitshardware des Handys. Er ist nur 15 Sekunden nach dem Entsperren nutzbar. Der Starter startet nur ein PairSpot mit demselben Schlüssel und prüft die Datei direkt vor dem Start.</string>
+    <string name="forget_title">Kopplung löschen</string>
+    <string name="forget_text">Löscht den Schlüssel des Starters. Entferne danach den Eintrag „pairspot-starter@phone“ unter „Gekoppelte Geräte“.</string>
+    <string name="forget_button">Kopplung löschen</string>
+    <string name="forget_confirm">Der Starter kann den Dienst erst nach neuem Koppeln wieder starten.</string>
+    <string name="forget_yes">Löschen</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Lizenzen -->
+    <string name="licenses_title">Open-Source-Lizenzen</string>
+    <string name="licenses_intro">Der Starter nutzt diese Komponenten unter der Apache License 2.0.</string>
+    <string name="licenses_components">AndroidX mit Activity, Compose, Material 3 und Lifecycle (The Android Open Source Project)\nKotlin Standardbibliothek, kotlinx.coroutines, kotlinx.serialization und JetBrains Annotations (JetBrains)\nGuava ListenableFuture (The Guava Authors)\nJSpecify (The JSpecify Authors)\nBoringSSL mit fiat-crypto (Google, Autoren von BoringSSL und fiat-crypto)\nADB Kopplung und Verbindung, geschrieben nach den Quellen von AOSP adb (The Android Open Source Project)\nMaterial Icons (Google)</string>
+</resources>

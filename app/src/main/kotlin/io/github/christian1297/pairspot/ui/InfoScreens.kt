@@ -24,6 +24,7 @@ private val HELP_SECTIONS = listOf(
     R.string.help_conditions_title to R.string.help_conditions_text,
     R.string.help_service_title to R.string.help_service_text,
     R.string.help_restart_title to R.string.help_restart_text,
+    R.string.help_starter_title to R.string.help_starter_text,
     R.string.help_privacy_title to R.string.help_privacy_text,
 )
 

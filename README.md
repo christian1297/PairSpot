@@ -17,7 +17,8 @@ device** you choose, such as a car stereo or a pair of headphones, it switches o
 the mobile Wi-Fi hotspot. When the last trigger device disconnects, it switches the hotspot off again.
 
 It needs **no root, no Shizuku, no Device Owner and no accessibility service**. A tiny helper service
-is started once from a Windows PC over USB (ADB), and again after each phone reboot.
+is started once from a Windows PC over USB (ADB), and again after each phone reboot. The optional
+[PairSpot Starter](#starting-without-a-pc-optional-starter) can start it on the phone itself instead.
 
 ## Screenshots
 
@@ -100,6 +101,31 @@ reminder. Then you can unplug the cable.
 > Installing a new version therefore first removes the old one, so settings have to be set up again.
 > `install.cmd` does this for you.
 
+## Starting without a PC (optional Starter)
+
+**PairSpot Starter** is a second, optional app in every release (`pairspot-starter-<version>.apk`).
+It starts the service on the phone itself, over Android's *Wireless debugging*, so a reboot no longer
+needs the PC. Starting from the PC stays the recommended way; the Starter is a convenience.
+
+- **Install:** `install.cmd` asks whether to install the Starter too (`install.cmd -Starter` or
+  `-NoStarter` answers ahead). The Starter only accepts the PairSpot of the same release, because
+  both are signed with the same throwaway key.
+- **Pair once:** open the Starter, tap *Pair* and follow the three steps. Android shows a pairing
+  code; you type it into the Starter's notification. Android then lists the Starter as
+  `pairspot-starter@phone` under *Paired devices*.
+- **Start:** tap *Start service* and confirm with your fingerprint or PIN. If *Wireless debugging*
+  is off, the Starter opens the setting for you to switch it on, and switches it off again afterwards.
+  If it was already on, it stays on. The phone has to be on Wi-Fi for that (Android's rule).
+- **Status:** the Starter shows whether the service is running; PairSpot answers that question only
+  for the Starter.
+- **Expiry:** Android forgets a wireless debugging pairing that has not been used for 7 days. The
+  Starter then asks you to pair again.
+- **Updates:** a new release has a new key, so `install.cmd` reinstalls the Starter as well. Pair it
+  again afterwards and remove the old `pairspot-starter@phone` entry in *Wireless debugging*.
+
+USB debugging still has to stay on: the Starter refuses to start without it. The Starter has no
+service, no boot receiver and no background work; it only runs while you have it open.
+
 ### Verifying a release (optional)
 
 Releases are built by GitHub Actions directly from the tagged commit. Each comes with a signed build
@@ -112,16 +138,18 @@ gh attestation verify pairspot-<version>-windows.zip --repo christian1297/PairSp
 
 ## Building from source
 
-Requirements: Android Studio (for its JDK) and the Android SDK with platform 37.2, Build-Tools 37.0.0
-and platform-tools.
+Requirements: Android Studio (for its JDK) and the Android SDK with platform 37.2, Build-Tools 37.0.0,
+platform-tools, NDK 30.0.16248370 and CMake 4.1.2 (the last two for the Starter's pairing code).
+BoringSSL is a git submodule at a pinned commit:
 
 ```powershell
+git submodule update --init --depth 1
 .\build.cmd      # unit tests, release build, signing with a throwaway key -> dist\
 .\install.cmd    # build, install on the connected phone, start the service
 ```
 
-[`scripts/build.ps1`](scripts/build.ps1) creates a signing key with a random password, signs the APK
-and deletes the key again. The scripts find the JDK and SDK in Android Studio's default locations,
+[`scripts/build.ps1`](scripts/build.ps1) creates a signing key with a random password, signs both
+APKs with it and deletes the key again. The scripts find the JDK and SDK in Android Studio's default locations,
 or use `JAVA_HOME` and `ANDROID_HOME` if they are set.
 
 ## Security
@@ -141,8 +169,27 @@ PairSpot gives a helper shell rights, so it is built defensively:
 
 **The main residual risk is USB debugging itself.** It has to stay on, and anyone with your unlocked
 phone or an authorised PC gets a full ADB shell. That is independent of PairSpot, but PairSpot makes
-you keep it on. Authorise only your own PCs, keep *Wireless debugging* off, and revoke old USB
+you keep it on. Authorise only your own PCs, keep *Wireless debugging* off when you do not need it (the Starter switches it off after a start it switched on), and revoke old USB
 debugging authorisations now and then.
+
+**The Starter** (optional) holds an ADB key, so it is locked down as well:
+
+- **The key never leaves the phone.** It is created in the Android Keystore, cannot be exported, and
+  can only be used for a few seconds after your fingerprint or PIN. A fresh key is made for every pairing.
+- **It only starts PairSpot.** It sends a fixed command that starts the service from the installed
+  PairSpot, after checking that PairSpot carries the same signing key and that the APK did not change
+  between the check and the start (SHA-256).
+- **It talks to this phone only.** The connection goes to `127.0.0.1`, to the debugging service
+  announced under the name recorded at pairing. Like the adb tool on a PC, the Starter does not check
+  the service's certificate; another app on the phone could pose as it. That app could not use the key
+  (TLS 1.3 binds it to the connection), but it could make a start fail, keep *Wireless debugging* on,
+  or make the Starter ask you to pair again.
+  A success is therefore only shown once PairSpot itself confirms the service.
+- **Nothing runs in the background.** No service, no boot receiver, no alarms. Notifications only
+  while pairing.
+
+The Starter cannot give itself ADB rights: you switch on *Wireless debugging* and approve the pairing
+code yourself. Delete the pairing in the Starter and in *Wireless debugging* if you stop using it.
 
 **Privacy.** No Internet permission, no telemetry, no location. Only the last event is kept, and
 logs contain no device addresses.
@@ -158,10 +205,19 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 | `ACCESS_NETWORK_STATE` | Know whether the phone is on Wi-Fi and whether mobile data is available |
 | `RECEIVE_BOOT_COMPLETED` | Reset state after a reboot and remind you to start the service |
 
+The optional Starter uses:
+
+| Permission | Why |
+|---|---|
+| `INTERNET` | Connect to the phone's own debugging service on `127.0.0.1` (no other address) |
+| `ACCESS_LOCAL_NETWORK` | Find the debugging service's port (mDNS on the phone) |
+| `USE_BIOMETRIC` | Fingerprint or PIN before every start |
+| `POST_NOTIFICATIONS` | Only while pairing, to type in the pairing code |
+
 ## Limitations
 
-- After a phone reboot, the service has to be started from a PC again. Android gives apps no way to
-  keep shell rights across reboots without root.
+- After a phone reboot, the service has to be started again, from a PC or with the optional Starter.
+  Android gives apps no way to keep shell rights across reboots without root.
 - USB debugging has to stay on.
 - The install and start scripts are for Windows.
 - Trigger devices are recognised when they connect. A device that is already connected when you
@@ -173,6 +229,7 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 - [SPEC.md](SPEC.md): specification, architecture, protocol, threat model, design decisions
 - [docs/M1-TEST.md](docs/M1-TEST.md): device test checklist
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release (from 0.8.0)
 
 ## How this project was made
 
@@ -187,5 +244,12 @@ anything suspicious as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE). Bundled AndroidX and Jetpack Compose libraries are under the Apache License 2.0, see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Bundled AndroidX and Jetpack Compose libraries, and in the Starter BoringSSL and the
+code written from AOSP adb, are under the Apache License 2.0, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Acknowledgements
+
+The Starter would not exist without [BoringSSL](https://boringssl.googlesource.com/boringssl) (SPAKE2
+and AES-GCM for pairing) and the open source
+[adb](https://android.googlesource.com/platform/packages/modules/adb/) of the Android Open Source
+Project, from which its pairing and connection code was written.

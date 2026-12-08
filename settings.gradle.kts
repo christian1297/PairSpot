@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "pairspot"
-include(":app", ":daemon")
+include(":app", ":daemon", ":starter")

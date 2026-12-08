@@ -3,6 +3,8 @@ Set-StrictMode -Version 2.0
 
 $PairSpot = @{
     Package     = 'io.github.christian1297.pairspot'
+    # Optional Starter (SPEC 2.8): separate APK, same throwaway key as the app.
+    StarterPackage = 'io.github.christian1297.pairspot.starter'
     DaemonClass = 'io.github.christian1297.pairspot.daemon.Main'
     NiceName    = 'pairspotd'
     LogTag      = 'PairSpotD'
@@ -197,6 +199,41 @@ function Read-DeviceChoice($Devices) {
         $n = 0
         if ([int]::TryParse($answer, [ref]$n) -and $n -ge 1 -and $n -le $Devices.Count) { return $Devices[$n - 1] }
         Write-Note "Please enter a number from 1 to $($Devices.Count)."
+    }
+}
+
+# Newest APK of the app or of the Starter in $Dir (pairspot-<version>.apk, pairspot-starter-<version>.apk).
+function Get-DistApk([string]$Dir, [switch]$Starter) {
+    $pattern = if ($Starter) { '^pairspot-starter-\d' } else { '^pairspot-\d' }
+    Get-ChildItem $Dir -Filter 'pairspot-*.apk' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match $pattern } |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+}
+
+# Release package: an APK must match the published checksum (damaged or swapped download).
+# Without SHA256SUMS (source checkout) there is nothing to compare.
+function Assert-ApkChecksum($Apk) {
+    $sums = Join-Path (Split-Path $Apk.FullName) 'SHA256SUMS'
+    if (-not (Test-Path $sums)) { return }
+    $expected = $null
+    foreach ($line in Get-Content $sums) {
+        if ($line -match "^([0-9a-fA-F]{64})\s+\*?$([regex]::Escape($Apk.Name))\s*$") { $expected = $Matches[1].ToLowerInvariant() }
+    }
+    $actual = (Get-FileHash $Apk.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    if (-not $expected -or $actual -ne $expected) { Stop-WithError "$($Apk.Name) does not match SHA256SUMS. Download the release again." }
+    Write-Ok "Checksum of $($Apk.Name) verified"
+}
+
+# Yes/no question; $Default when Enter is pressed. Without a console nothing is asked: $null.
+function Read-YesNo([string]$Question, [bool]$Default) {
+    if (Test-InputRedirected) { return $null }
+    $hint = if ($Default) { '(Y/n)' } else { '(y/N)' }
+    while ($true) {
+        $answer = "$(Read-Host "    $Question $hint")".Trim().ToLowerInvariant()
+        if (-not $answer) { return $Default }
+        if ($answer -in 'y', 'yes', 'j', 'ja') { return $true }
+        if ($answer -in 'n', 'no', 'nein') { return $false }
+        Write-Note 'Please answer y or n.'
     }
 }
 

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permissions per SPEC 2.8.7. No others without approval. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- TCP connection to adbd on 127.0.0.1 only -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- mDNS discovery of adbd's port (exists from Android 17) -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- Biometric prompt before each start -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Only the pairing-code notification while pairing (ADR-31) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Only PairSpot itself needs to be visible (trust binding, "Open PairSpot") -->
+    <queries>
+        <package android:name="io.github.christian1297.pairspot" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PairSpotStarter">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|density|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Only reachable through the Starter's own pairing notification -->
+        <receiver
+            android:name=".PairingReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

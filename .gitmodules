@@ -1,0 +1,4 @@
+[submodule "starter/third_party/boringssl"]
+	path = starter/third_party/boringssl
+	url = https://boringssl.googlesource.com/boringssl
+	shallow = true

@@ -22,3 +22,9 @@ Thumbs.db
 *.keystore
 *.p12
 keystore.properties
+
+# Throwaway S0 test app for the Starter (SPEC v0.4), never shipped
+poc-s0/
+
+# CMake/NDK intermediates of the Starter
+.cxx/
