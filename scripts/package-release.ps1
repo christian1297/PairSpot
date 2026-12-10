@@ -18,6 +18,11 @@ Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force (Join-Path $stage 'scripts'), (Join-Path $stage 'dist') | Out-Null
 
 function Get-Sha256([string]$Path) { (Get-FileHash $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
+# Checksum file in the usual sha256sum format with LF line ends, so `sha256sum -c` works everywhere.
+function Write-Sha256Sums([string]$Path, [string[]]$Files) {
+    $lines = $Files | ForEach-Object { "$(Get-Sha256 $_)  $(Split-Path $_ -Leaf)`n" }
+    [IO.File]::WriteAllText($Path, -join $lines, [Text.Encoding]::ASCII)
+}
 
 Write-Step "Packing release $version"
 foreach ($file in 'install.cmd', 'start-daemon.cmd', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md') {
@@ -29,8 +34,7 @@ foreach ($file in 'common.ps1', 'install.ps1', 'start-daemon.ps1') {
 # install.ps1 checks the APKs against this before installing.
 $apks = @($apk, $starterApk)
 $apks | ForEach-Object { Copy-Item $_.FullName (Join-Path $stage 'dist') }
-$apks | ForEach-Object { "$(Get-Sha256 $_.FullName)  $($_.Name)" } |
-    Set-Content (Join-Path $stage 'dist\SHA256SUMS') -Encoding ascii
+Write-Sha256Sums (Join-Path $stage 'dist\SHA256SUMS') $apks.FullName
 
 $zip = Join-Path $out "pairspot-$version-windows.zip"
 Compress-Archive -Path $stage -DestinationPath $zip
@@ -43,8 +47,7 @@ foreach ($a in $apks) {
 Remove-Item $stage -Recurse -Force
 
 # Checksums of the release assets themselves.
-$assets | ForEach-Object { "$(Get-Sha256 $_)  $(Split-Path $_ -Leaf)" } |
-    Set-Content (Join-Path $out 'SHA256SUMS') -Encoding ascii
+Write-Sha256Sums (Join-Path $out 'SHA256SUMS') $assets
 Write-Ok "Release files in $out"
 Get-ChildItem $out | ForEach-Object { Write-Note $_.Name }
 exit 0

@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit
 
 /** mDNS discovery of the adbd services (PoC-22). Blocking; call from a worker thread. */
 class Mdns(context: Context) {
-    data class Found(val name: String, val port: Int, val hosts: List<String>)
+    data class Found(val name: String, val port: Int)
 
     private val nsd = context.getSystemService(NsdManager::class.java)
 
@@ -40,7 +40,7 @@ class Mdns(context: Context) {
                             override fun onServiceInfoCallbackUnregistered() = Unit
                             override fun onServiceUpdated(info: NsdServiceInfo) {
                                 found[info.serviceName] =
-                                    Found(info.serviceName, info.port, info.hostAddresses.map { it.hostAddress ?: "?" })
+                                    Found(info.serviceName, info.port)
                                 if (stopOnFirst) done.countDown()
                             }
                         }

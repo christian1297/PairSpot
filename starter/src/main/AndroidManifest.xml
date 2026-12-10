@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Only the pairing-code notification while pairing (ADR-31) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Whether a Wi-Fi network is connected, read while the Starter is open (approved 2026-12-10) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Only PairSpot itself needs to be visible (trust binding, "Open PairSpot") -->
     <queries>

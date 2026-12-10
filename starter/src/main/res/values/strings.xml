@@ -15,75 +15,93 @@
     <string name="notif_pairing_no_dialog">No pairing dialog found. Is it still open?</string>
     <string name="notif_pairing_restart">Please start pairing again in the Starter.</string>
 
-    <!-- Main screen -->
-    <string name="requirements_title">Requirements</string>
-    <string name="status_usb">USB debugging</string>
-    <string name="status_pairspot">PairSpot</string>
-    <string name="status_pairing">Pairing</string>
-    <string name="status_wd">Wireless debugging</string>
-    <string name="on">On</string>
-    <string name="off">Off</string>
-    <string name="pairspot_ok">Installed</string>
-    <string name="pairspot_missing">Missing</string>
-    <string name="pairspot_foreign">Different key</string>
-    <string name="paired">Paired</string>
-    <string name="not_paired">Not yet</string>
-    <string name="pairing_expired">Expired</string>
+    <!-- Main screen: status card -->
+    <string name="setup_step">Setup, step %1$d of 3</string>
+    <string name="hero_usb_off">USB debugging off</string>
+    <string name="hero_pairspot_missing">PairSpot missing</string>
+    <string name="hero_pairspot_foreign">PairSpot does not match</string>
+    <string name="hero_preparing_pairing">Preparing pairing</string>
+    <string name="hero_pairing">Pairing in progress</string>
+    <string name="hero_wd_off">Wireless debugging off</string>
+    <string name="hero_starting">Starting service</string>
+    <string name="work_searching">Looking for \"Wireless debugging\"</string>
+    <string name="work_auth">Waiting for unlock</string>
+    <string name="work_starting">Starting the service</string>
+    <string name="work_confirming">Checking that the service runs</string>
+    <string name="hero_checking">Checking service</string>
+    <string name="hero_failed">Start failed</string>
+    <string name="hero_running">Service running</string>
+    <string name="hero_new_pairing">Pair again</string>
+    <string name="hero_not_paired">Not paired</string>
+    <string name="hero_stopped">Service not running</string>
+    <string name="hero_unknown">Status unknown</string>
 
-    <string name="action_title">Action needed</string>
-    <string name="act_usb">USB debugging has to be on. Please switch it on in the developer options.</string>
-    <string name="act_pairspot_missing">PairSpot is missing. Please install it from the same release.</string>
-    <string name="act_pairspot_foreign">PairSpot and the Starter have to come from the same release. Please reinstall both.</string>
-    <string name="act_pairing_expired">Android no longer knows the pairing. Please pair again.</string>
+    <!-- Main screen: hints -->
+    <string name="hint_usb">Switch on \"USB debugging\" in the developer options. No cable needed.</string>
+    <string name="hint_build_number">No developer options? Search the settings for \"Build number\" and tap it seven times.</string>
+    <string name="hint_pairspot_missing">Install PairSpot from the same release as the Starter.</string>
+    <string name="hint_pairspot_foreign">PairSpot and the Starter have to come from the same release. Reinstall both.</string>
+    <string name="hint_pairspot_bad_path">PairSpot is in an unexpected place. Reinstall it.</string>
+    <string name="hint_wd_off">Switch it on, then come back here.</string>
+    <string name="hint_running_not_paired">To start without a PC, the Starter still needs to be paired.</string>
+    <string name="hint_maybe_expired">The last connection was more than 7 days ago. You may need to pair again.</string>
+    <string name="hint_no_wifi">No Wi‑Fi connected</string>
+    <string name="hint_no_wifi_detail">\"Wireless debugging\" needs a Wi‑Fi network.</string>
+    <string name="hint_wd_on">\"Wireless debugging\" is on</string>
+    <string name="hint_wd_from_pairing_detail">It is no longer needed after pairing. The next start switches it off.</string>
+    <string name="hint_wd_on_detail">Switch it off if you do not need it.</string>
 
-    <string name="pair_title">Pairing</string>
-    <string name="pair_step_1">Tap \"Pair\" below.</string>
-    <string name="pair_step_2">Switch on \"Wireless debugging\" and choose \"Pair device with pairing code\".</string>
-    <string name="pair_step_3">Enter the code in the notification.</string>
-    <string name="pair_button">Pair</string>
+    <!-- Main screen: buttons -->
+    <string name="button_open">Open</string>
+    <string name="button_wifi">Open Wi‑Fi</string>
+    <string name="button_developer_options">Open developer options</string>
+    <string name="button_open_wd">Open wireless debugging</string>
+    <string name="button_retry">Try again</string>
+    <string name="button_restart">Restart</string>
     <string name="start_button">Start service</string>
-    <string name="restart_button">Restart service</string>
-    <string name="service_title">Service</string>
-    <string name="status_service">PairSpot service</string>
-    <string name="service_running">Running</string>
-    <string name="service_stopped">Off</string>
-    <string name="service_unknown">Unknown</string>
-    <string name="start_hint_wd_on">\"Wireless debugging\" stays on afterwards.</string>
-    <string name="start_hint_wd_off">Afterwards the Starter switches \"Wireless debugging\" off again.</string>
-    <string name="waiting_for_wd">Please switch on \"Wireless debugging\" and come back. This only works on Wi‑Fi. Without Wi‑Fi, please start from a PC.</string>
-    <string name="open_wd">Open settings</string>
-    <string name="cancel">Cancel</string>
-    <string name="busy_searching">Looking for \"Wireless debugging\" …</string>
-    <string name="busy_auth">Waiting for unlock …</string>
-    <string name="busy_starting">Starting service …</string>
-    <string name="busy_key">Creating key …</string>
+    <string name="pair_button">Pair</string>
     <string name="open_pairspot">Open PairSpot</string>
-    <string name="last_result">Last: %1$s</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Main screen: notes -->
+    <string name="note_notifications_denied">Allow notifications to enter the pairing code.</string>
+    <string name="note_local_network_denied">Allow access to the local network so the Starter can find \"Wireless debugging\".</string>
+    <string name="note_key_failed">Pairing needs a screen lock.</string>
+    <string name="note_no_settings">The developer options cannot be opened.</string>
+    <string name="note_wd_not_switched_off">\"Wireless debugging\" is still on. Please switch it off yourself.</string>
+    <string name="note_pairing_running">Pairing is still running. Please wait a moment.</string>
+    <string name="note_unlock_canceled">Unlock cancelled.</string>
+    <string name="note_unlock_failed">Unlocking is not possible right now. Try again in a moment.</string>
+    <string name="note_unlock_expired">The unlock has expired. Please start again.</string>
+    <string name="note_wd_still_off">\"Wireless debugging\" is still off.</string>
+    <string name="note_pairing_deleted">Pairing deleted. Also remove the entry under \"Paired devices\".</string>
+
+    <!-- Main screen: reason in the status card -->
+    <string name="fail_no_service">\"Wireless debugging\" not reachable.</string>
+    <string name="fail_hash">PairSpot changed during the start.</string>
+    <string name="fail_daemon">Start from the PC; the script shows the details.</string>
+    <string name="fail_not_confirmed">PairSpot does not report the service.</string>
+    <string name="fail_other">Interrupted (%1$s).</string>
+
+    <!-- Main screen: cards -->
+    <string name="guide_title">How to pair</string>
+    <string name="guide_expanded">Expanded</string>
+    <string name="guide_collapsed">Collapsed</string>
+    <string name="guide_step_1">Connect the phone to a Wi‑Fi network and switch on \"Wireless debugging\".</string>
+    <string name="guide_step_2">Tap \"Pair device with pairing code\".</string>
+    <string name="guide_step_3">Pull down the notification shade and enter the code there.</string>
+    <string name="last_start_title">Last start</string>
+    <string name="outcome_started">Service started</string>
+    <string name="outcome_restarted">Service restarted</string>
+    <string name="outcome_not_confirmed">Service not confirmed</string>
+    <string name="outcome_no_service">\"Wireless debugging\" not reachable</string>
+    <string name="outcome_hash">PairSpot changed</string>
+    <string name="outcome_daemon">Service did not start</string>
+    <string name="outcome_failed">Interrupted (%1$s)</string>
 
     <!-- Authentication -->
     <string name="auth_title">Start service</string>
     <string name="auth_subtitle">Unlocking releases the key for 15 seconds.</string>
-
-    <!-- Results -->
-    <string name="result_started">Service started.</string>
-    <string name="result_replaced">Service restarted.</string>
-    <string name="result_wd_off">\"Wireless debugging\" is off again.</string>
-    <string name="result_wd_still_on">\"Wireless debugging\" is still on. Please switch it off yourself.</string>
-    <string name="result_not_confirmed">PairSpot does not report the service. Please start again or start it from the PC.</string>
-    <string name="result_no_service">\"Wireless debugging\" not reachable. Is it on and the phone on Wi‑Fi?</string>
-    <string name="result_key_rejected">Android no longer knows the pairing. Please pair again.</string>
-    <string name="result_not_authenticated">Unlock cancelled. Nothing started.</string>
-    <string name="result_hash_mismatch">PairSpot changed during the start. Nothing started.</string>
-    <string name="result_daemon_not_up">The service did not start. Please start it from the PC; the script shows the details.</string>
-    <string name="result_failed">Start interrupted (%1$s). Please try again.</string>
-
-    <string name="msg_check_status">Not possible right now. Please check the requirements.</string>
-    <string name="msg_no_settings">Developer options cannot be opened.</string>
-    <string name="msg_notifications_denied">The Starter needs notifications for pairing.</string>
-    <string name="msg_local_network_denied">The Starter needs access to the local network to find \"Wireless debugging\".</string>
-    <string name="msg_key_failed">Key not created. This needs a screen lock.</string>
-    <string name="msg_pairing_running">Pairing is still running. Please wait a moment.</string>
-    <string name="msg_pairing_deleted">Pairing deleted. Please also remove the entry under \"Paired devices\".</string>
 
     <!-- Help and footer -->
     <string name="back">Back</string>

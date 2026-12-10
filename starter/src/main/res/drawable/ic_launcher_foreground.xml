@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptive icon foreground (108 dp, visible area 72 dp in the center) -->
+<!--
+  Adaptive icon foreground (108 dp, visible area 72 dp in the center): PairSpot's hotspot symbol with a
+  play triangle in place of the antenna dot. Mast and waves are identical to PairSpot, so both icons
+  belong together; the triangle says "start". Plain white shapes, so it also works as monochrome icon.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -8,9 +12,17 @@
     <group
         android:translateX="30"
         android:translateY="30">
+        <!-- Play triangle, optically centered on the former dot (24,24), rounded corners -->
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M20.5,24a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0zM22,29h4v13h-4z" />
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M22,19.5L22,26.5L28.1,23z" />
+        <!-- Mast, same as PairSpot -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M22,29h4v13h-4z" />
         <path
             android:fillColor="#00000000"
             android:strokeColor="#FFFFFFFF"

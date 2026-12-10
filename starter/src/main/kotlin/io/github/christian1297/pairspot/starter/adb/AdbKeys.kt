@@ -5,16 +5,16 @@
 package io.github.christian1297.pairspot.starter.adb
 
 import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyInfo
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import java.math.BigInteger
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
+import java.security.Signature
 import java.security.cert.X509Certificate
 import java.security.interfaces.RSAPublicKey
 import java.security.spec.RSAKeyGenParameterSpec
@@ -84,21 +84,20 @@ object AdbKeys {
 
     fun privateKey(alias: String): PrivateKey = keyStore().getKey(alias, null) as PrivateKey
 
-    fun certificate(alias: String): X509Certificate = keyStore().getCertificate(alias) as X509Certificate
-
-    fun describe(alias: String): String {
-        val key = privateKey(alias)
-        val info = KeyFactory.getInstance(key.algorithm, PROVIDER).getKeySpec(key, KeyInfo::class.java)
-        val level =
-            when (info.securityLevel) {
-                KeyProperties.SECURITY_LEVEL_STRONGBOX -> "StrongBox"
-                KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT -> "TEE"
-                KeyProperties.SECURITY_LEVEL_SOFTWARE -> "Software"
-                else -> "level ${info.securityLevel}"
-            }
-        return "$alias: RSA-${info.keySize}, $level, authRequired=${info.isUserAuthenticationRequired}, " +
-            "timeout=${info.userAuthenticationValidityDurationSeconds}s"
+    /**
+     * Android invalidated the key (new screen lock or fingerprint, SPEC 2.8.6). Checked without a
+     * prompt: initSign throws KeyPermanentlyInvalidatedException for an invalidated key; for a valid
+     * one it succeeds or only reports that authentication is missing. Nothing is signed.
+     */
+    fun isInvalidated(alias: String): Boolean = try {
+        Signature.getInstance("SHA256withRSA").initSign(privateKey(alias))
+        false
+    } catch (e: Exception) {
+        // Some devices wrap it (e.g. in UnrecoverableKeyException) instead of throwing it directly.
+        generateSequence<Throwable>(e) { it.cause }.take(5).any { it is KeyPermanentlyInvalidatedException }
     }
+
+    fun certificate(alias: String): X509Certificate = keyStore().getCertificate(alias) as X509Certificate
 
     /**
      * ADB public key string: base64 of the 524-byte android_pubkey struct + " user@host"

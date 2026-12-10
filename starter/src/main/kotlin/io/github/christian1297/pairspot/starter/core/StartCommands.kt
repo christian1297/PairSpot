@@ -9,8 +9,9 @@ object StartCommands {
     const val DAEMON_CLASS = "io.github.christian1297.pairspot.daemon.Main"
     const val NICE_NAME = "pairspotd"
 
-    /** Same rule as the SPEC: an APK path below /data/app with harmless characters only. */
-    private val PATH_REGEX = Regex("^/data/app/[A-Za-z0-9._=+~-]+/[A-Za-z0-9._=+~-]+/base\\.apk$")
+    /** Same rule as the SPEC: an APK path below /data/app with harmless characters only; no "." or ".." folder. */
+    private val PATH_REGEX =
+        Regex("^/data/app/(?!\\.{1,2}/)[A-Za-z0-9._=+~-]+/(?!\\.{1,2}/)[A-Za-z0-9._=+~-]+/base\\.apk$")
     private val HASH_REGEX = Regex("^[0-9a-f]{64}$")
 
     fun isValidApkPath(path: String): Boolean = PATH_REGEX.matches(path)

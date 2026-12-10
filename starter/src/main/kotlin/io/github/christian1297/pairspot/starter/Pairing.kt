@@ -65,6 +65,9 @@ object PairingNotification {
         nm.notify(ID, builder.build())
     }
 
+    fun isShowing(context: Context): Boolean =
+        context.getSystemService(NotificationManager::class.java).activeNotifications.any { it.id == ID }
+
     fun cancel(context: Context) = context.getSystemService(NotificationManager::class.java).cancel(ID)
 }
 

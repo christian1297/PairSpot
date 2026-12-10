@@ -343,7 +343,8 @@ app/tile start (status query).
 - **Which PairSpot is started:** Starter and PairSpot are signed in the same build with the same throwaway key
   (ADR-08, ADR-25). Before each start the Starter checks the installed PairSpot (`<queries>` for the package):
   exactly one signer, `hasMultipleSigners() == false`, SHA-256 of the certificate **equals the Starter's own**;
-  `sourceDir` matches `^/data/app/[A-Za-z0-9._=+~-]+/[A-Za-z0-9._=+~-]+/base\.apk$`; the Starter computes the
+  `sourceDir` matches `^/data/app/(?!\.{1,2}/)[A-Za-z0-9._=+~-]+/(?!\.{1,2}/)[A-Za-z0-9._=+~-]+/base\.apk$`
+  (no `.` or `..` as a folder); the Starter computes the
   SHA-256 `H` of that file itself. No signature permission, no `sharedUserId`.
 - **The check lives in the Starter.** The daemon pins whatever APK it is loaded from (2.4), so it cannot detect
   a foreign APK itself; the Starter must not start one. Same rule as `start-daemon.ps1` (APK hash check).
@@ -389,6 +390,7 @@ app/tile start (status query).
 | `ACCESS_LOCAL_NETWORK` | runtime, exists from Android 17 | mDNS discovery on Android 17, if required (on Android 16 it is denied automatically and mDNS works without it, PoC-22; recheck on 17). From v0.4.2 requested at runtime before starting or pairing, only on Android 17+ |
 | `USE_BIOMETRIC` | normal | Biometric prompt before each start |
 | `POST_NOTIFICATIONS` | runtime | Only the pairing-code notification (ADR-31); asked for when the user starts pairing |
+| `ACCESS_NETWORK_STATE` | normal | Whether a Wi-Fi network is connected: read when the Starter comes to the foreground, then a network callback only while it stays there (nothing in the background). Approved 2026-12-10 for the hint "No Wi-Fi connected" |
 
 **Not** required: boot, foreground service, alarms, location, query of all packages (only `<queries>` for
 PairSpot).
@@ -404,9 +406,37 @@ PairSpot).
 - License texts and NOTICE files ship with the Starter (licenses page) and are listed in
   `THIRD_PARTY_NOTICES.md`. README thanks Shizuku (approach) and scrcpy (FakeContext approach) as inspiration.
 
-#### 2.8.9 Logging
-No log, only "last result" (time, step, error code) in private storage. logcat without keys, GUID, ports or
+#### 2.8.9 Logging and storage
+No log. Private storage holds only: pinned GUID, why the last pairing ended (rejected or invalidated), time of
+the last connection (for the 7-day hint), the last start (time, result code, short reason) and whether a start
+ever succeeded (setup hints). Texts are formatted only when shown. logcat without keys, GUID, ports or
 APK hashes.
+
+#### 2.8.10 Main screen
+Same structure and components as PairSpot: status card, a few hint lines at most, one filled main action plus
+optionally one quieter one; below that the cards for warnings, hints, "Last start" and the pairing guide, each
+only when needed; footer "Help / Licenses" with the version. "Delete pairing" is on
+the help page. The status card is chosen by a pure function (`core/Status`, unit-tested), first match wins:
+
+1. USB debugging off, PairSpot missing, PairSpot from another release or path (error colors)
+2. Pairing being prepared, pairing in progress, waiting for Wireless Debugging, start running (with step)
+3. Start failed in this session (error colors, reason as text)
+4. Service running (also when not paired: it may have been started from the PC)
+5. Checking the service (only while the state is unknown)
+6. Pair again (key rejected or invalidated), not paired
+7. Service not running, status unknown
+
+Color semantics: error container only for problems that block. "Service not running" is neutral
+(`surfaceContainerHigh`), because after every reboot it is the normal case; this differs on purpose from
+PairSpot, where a missing service is an error. Running uses `secondaryContainer` like PairSpot's "Ready".
+Hints only on deviation: "No Wi-Fi connected", last connection more than 7 days ago, and "Wireless Debugging
+is on" whenever it is on while nothing needs it (service running or not running, start failed). Until the first successful start the card shows
+"Setup, step n of 3". A key invalidated by a new screen lock or fingerprint is detected on opening with
+`Signature.initSign` (no prompt, nothing signed). Hints share one card (`surfaceContainerLow`, one row each
+with icon, dividers, an optional text button below the text so the text keeps the full width); without Wi-Fi, "still off" is not repeated. The
+pairing guide is always the last card: open while not paired, folded otherwise. After pairing, Wireless Debugging
+counts as "off" at the next start, whether it was on before or not (the Starter cannot tell why it is on),
+so that start switches it off again; until then a hint offers to open the switch.
 
 ---
 

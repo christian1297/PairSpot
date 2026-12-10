@@ -80,7 +80,8 @@ Details are in [SPEC.md](SPEC.md): architecture, protocol, threat model and desi
 - **Developer options → USB debugging switched on, and left on.** Turning it off stops the service
   (see [Security](#security)).
 - The hotspot set up once in Android's settings (name and password). PairSpot only switches it.
-- A **Windows PC** and a USB data cable, for installing and after each phone reboot.
+- A **Windows PC** and a USB data cable, for installing and after each phone reboot. Not needed if
+  you use the [Starter](#starting-without-a-pc-optional-starter).
 
 ## Installation
 
@@ -125,6 +126,24 @@ needs the PC. Starting from the PC stays the recommended way; the Starter is a c
 
 USB debugging still has to stay on: the Starter refuses to start without it. The Starter has no
 service, no boot receiver and no background work; it only runs while you have it open.
+
+### Installing without a PC
+
+With the Starter, a PC is not needed at all:
+
+1. On the phone, download `pairspot-<version>.apk` and `pairspot-starter-<version>.apk` from the
+   **same** [release](../../releases/latest) and install both, PairSpot first. Android asks to allow
+   installing from the browser or file manager, and Play Protect asks to confirm each app.
+2. Enable **Developer options → USB debugging** (no cable needed).
+3. Open the Starter, pair it once and tap *Start service*. Then open PairSpot and follow the setup.
+
+What `install.cmd` does for you is then up to you:
+
+- **Checking the download.** Nothing compares the APKs with `SHA256SUMS` on the phone. Check them
+  yourself if you want to (see [Verifying a release](#verifying-a-release-optional)). After that,
+  the Starter only works with a PairSpot carrying its own key.
+- **Updates.** Android refuses to install a new release over the old one (different key). Uninstall
+  both apps first, then install the new ones; settings are lost and the Starter has to be paired again.
 
 ### Verifying a release (optional)
 
@@ -213,6 +232,7 @@ The optional Starter uses:
 | `ACCESS_LOCAL_NETWORK` | Find the debugging service's port (mDNS on the phone) |
 | `USE_BIOMETRIC` | Fingerprint or PIN before every start |
 | `POST_NOTIFICATIONS` | Only while pairing, to type in the pairing code |
+| `ACCESS_NETWORK_STATE` | Show "No Wi‑Fi connected" while the Starter is open (Wireless debugging needs Wi‑Fi) |
 
 ## Limitations
 

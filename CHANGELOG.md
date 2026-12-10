@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.9.0
+
+### Starter
+
+- New main screen in the style of PairSpot: one status card ("Service running", "Service not running",
+  "Not paired", "Pair again"), short hints only when something differs, one main action.
+- Shows "No Wi‑Fi connected" before a start fails because of it (new permission `ACCESS_NETWORK_STATE`,
+  read only while the Starter is open).
+- Notices at once when a new screen lock or fingerprint made the pairing invalid.
+- "How to pair" can be folded and stays available when pairing again. Setup steps until the first start.
+- "Last start" with a relative date. "Delete pairing" moved to the help page.
+- Starting can be cancelled while the Starter is still looking for *Wireless debugging*.
+- An open pairing survives closing the Starter or a reboot; the code notification comes back.
+- Says whenever *Wireless debugging* is on while nothing needs it. After pairing, the next start switches it off again.
+- Hints sit together in one calm card; "How to pair" is always available at the bottom.
+- New icon: PairSpot's blue and symbol, with a play triangle in place of the antenna dot.
+- "Open developer options" scrolls straight to *USB debugging*.
+- Hints disappear as soon as they are no longer true, e.g. after allowing notifications.
+- Smooth transitions between states and pages.
+- Stricter check of PairSpot's APK path; unused code removed.
+
 ## 0.8.0
 
 ### New: PairSpot Starter (optional)
@@ -13,6 +34,8 @@ stays the recommended way; the Starter is an optional second app in the release.
   after the start.
 - Shows whether the service is running and offers "Restart service".
 - No background work: no service, no boot receiver, no alarms. English and German.
+- With the Starter, PairSpot can also be installed and started without any PC: install both APKs
+  on the phone (README, "Installing without a PC").
 
 ### PairSpot
 

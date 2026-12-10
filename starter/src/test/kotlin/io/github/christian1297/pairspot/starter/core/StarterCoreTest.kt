@@ -26,6 +26,9 @@ class StarterCoreTest {
             "/data/app/a/b/split.apk",
             "/data/app/a b/c/base.apk",
             "/data/app/\$(id)/c/base.apk",
+            "/data/app/../x/base.apk",
+            "/data/app/a/./base.apk",
+            "/data/app/./../base.apk",
             "",
         ).forEach { assertFalse(it, StartCommands.isValidApkPath(it)) }
     }

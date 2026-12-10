@@ -1,7 +1,6 @@
 package io.github.christian1297.pairspot.starter.adb
 
 import java.net.Socket
-import java.security.MessageDigest
 import java.security.Principal
 import java.security.PrivateKey
 import java.security.cert.X509Certificate
@@ -29,12 +28,6 @@ object AdbTls {
         ssl.enabledProtocols = arrayOf("TLSv1.3")
         ssl.useClientMode = true
         return ssl
-    }
-
-    fun peerFingerprint(ssl: SSLSocket): String {
-        val cert = ssl.session.peerCertificates.firstOrNull() ?: return "-"
-        val digest = MessageDigest.getInstance("SHA-256").digest(cert.encoded)
-        return digest.joinToString("") { "%02x".format(it) }.take(16) + "…"
     }
 
     private class SingleKeyManager(

@@ -13,75 +13,93 @@
     <string name="notif_pairing_no_dialog">Kein Kopplungsdialog gefunden. Ist er noch offen?</string>
     <string name="notif_pairing_restart">Bitte das Koppeln im Starter neu beginnen.</string>
 
-    <!-- Hauptseite -->
-    <string name="requirements_title">Voraussetzungen</string>
-    <string name="status_usb">USB-Debugging</string>
-    <string name="status_pairspot">PairSpot</string>
-    <string name="status_pairing">Kopplung</string>
-    <string name="status_wd">Debugging über WLAN</string>
-    <string name="on">An</string>
-    <string name="off">Aus</string>
-    <string name="pairspot_ok">Installiert</string>
-    <string name="pairspot_missing">Fehlt</string>
-    <string name="pairspot_foreign">Anderer Schlüssel</string>
-    <string name="paired">Gekoppelt</string>
-    <string name="not_paired">Noch nicht</string>
-    <string name="pairing_expired">Abgelaufen</string>
+    <!-- Hauptseite: Statuskarte -->
+    <string name="setup_step">Einrichtung, Schritt %1$d von 3</string>
+    <string name="hero_usb_off">USB-Debugging aus</string>
+    <string name="hero_pairspot_missing">PairSpot fehlt</string>
+    <string name="hero_pairspot_foreign">PairSpot passt nicht</string>
+    <string name="hero_preparing_pairing">Kopplung wird vorbereitet</string>
+    <string name="hero_pairing">Kopplung läuft</string>
+    <string name="hero_wd_off">Debugging über WLAN aus</string>
+    <string name="hero_starting">Dienst wird gestartet</string>
+    <string name="work_searching">Suche „Debugging über WLAN“</string>
+    <string name="work_auth">Warte auf Entsperren</string>
+    <string name="work_starting">Starte den Dienst</string>
+    <string name="work_confirming">Prüfe, ob der Dienst läuft</string>
+    <string name="hero_checking">Dienst wird geprüft</string>
+    <string name="hero_failed">Start fehlgeschlagen</string>
+    <string name="hero_running">Dienst läuft</string>
+    <string name="hero_new_pairing">Neue Kopplung nötig</string>
+    <string name="hero_not_paired">Nicht gekoppelt</string>
+    <string name="hero_stopped">Dienst läuft nicht</string>
+    <string name="hero_unknown">Status unbekannt</string>
 
-    <string name="action_title">Handlungsbedarf</string>
-    <string name="act_usb">USB-Debugging muss an sein. Bitte in den Entwickleroptionen einschalten.</string>
-    <string name="act_pairspot_missing">PairSpot fehlt. Bitte aus demselben Release installieren.</string>
-    <string name="act_pairspot_foreign">PairSpot und Starter müssen aus demselben Release stammen. Bitte beide neu installieren.</string>
-    <string name="act_pairing_expired">Android kennt die Kopplung nicht mehr. Bitte neu koppeln.</string>
+    <!-- Hauptseite: Hinweise -->
+    <string name="hint_usb">Schalte „USB-Debugging“ in den Entwickleroptionen ein. Ein Kabel ist nicht nötig.</string>
+    <string name="hint_build_number">Keine Entwickleroptionen? Suche in den Einstellungen nach „Build-Nummer“ und tippe siebenmal darauf.</string>
+    <string name="hint_pairspot_missing">Installiere PairSpot aus demselben Release wie den Starter.</string>
+    <string name="hint_pairspot_foreign">PairSpot und Starter müssen aus demselben Release stammen. Installiere beide neu.</string>
+    <string name="hint_pairspot_bad_path">PairSpot liegt an einem unerwarteten Ort. Installiere es neu.</string>
+    <string name="hint_wd_off">Schalte es ein und komm dann hierher zurück.</string>
+    <string name="hint_running_not_paired">Für einen Start ohne PC fehlt noch die Kopplung.</string>
+    <string name="hint_maybe_expired">Die letzte Verbindung ist über 7 Tage her. Vielleicht ist eine neue Kopplung nötig.</string>
+    <string name="hint_no_wifi">Kein WLAN verbunden</string>
+    <string name="hint_no_wifi_detail">„Debugging über WLAN“ braucht ein WLAN.</string>
+    <string name="hint_wd_on">„Debugging über WLAN“ ist an</string>
+    <string name="hint_wd_from_pairing_detail">Nach dem Koppeln wird es nicht mehr gebraucht. Der nächste Start schaltet es aus.</string>
+    <string name="hint_wd_on_detail">Schalte es aus, wenn du es nicht brauchst.</string>
 
-    <string name="pair_title">Koppeln</string>
-    <string name="pair_step_1">Unten auf „Koppeln“ tippen.</string>
-    <string name="pair_step_2">„Debugging über WLAN“ einschalten und „Gerät über Kopplungscode koppeln“ wählen.</string>
-    <string name="pair_step_3">Den Code in die Benachrichtigung eingeben.</string>
-    <string name="pair_button">Koppeln</string>
+    <!-- Hauptseite: Knöpfe -->
+    <string name="button_open">Öffnen</string>
+    <string name="button_wifi">WLAN öffnen</string>
+    <string name="button_developer_options">Entwickleroptionen öffnen</string>
+    <string name="button_open_wd">Debugging über WLAN öffnen</string>
+    <string name="button_retry">Erneut versuchen</string>
+    <string name="button_restart">Neu starten</string>
     <string name="start_button">Dienst starten</string>
-    <string name="restart_button">Dienst neu starten</string>
-    <string name="service_title">Dienst</string>
-    <string name="status_service">PairSpot Dienst</string>
-    <string name="service_running">Läuft</string>
-    <string name="service_stopped">Aus</string>
-    <string name="service_unknown">Unbekannt</string>
-    <string name="start_hint_wd_on">„Debugging über WLAN“ bleibt danach an.</string>
-    <string name="start_hint_wd_off">Danach schaltet der Starter „Debugging über WLAN“ wieder aus.</string>
-    <string name="waiting_for_wd">Bitte „Debugging über WLAN“ einschalten und zurückkommen. Das geht nur im WLAN. Ohne WLAN bitte per PC starten.</string>
-    <string name="open_wd">Einstellungen öffnen</string>
-    <string name="cancel">Abbrechen</string>
-    <string name="busy_searching">Suche „Debugging über WLAN“ …</string>
-    <string name="busy_auth">Warte auf Entsperren …</string>
-    <string name="busy_starting">Starte Dienst …</string>
-    <string name="busy_key">Erzeuge Schlüssel …</string>
+    <string name="pair_button">Koppeln</string>
     <string name="open_pairspot">PairSpot öffnen</string>
-    <string name="last_result">Zuletzt: %1$s</string>
+    <string name="cancel">Abbrechen</string>
+
+    <!-- Hauptseite: Meldungen -->
+    <string name="note_notifications_denied">Erlaube Benachrichtigungen, um den Kopplungscode einzugeben.</string>
+    <string name="note_local_network_denied">Erlaube den Zugriff auf das lokale Netzwerk, damit der Starter „Debugging über WLAN“ findet.</string>
+    <string name="note_key_failed">Zum Koppeln ist eine Displaysperre nötig.</string>
+    <string name="note_no_settings">Die Entwickleroptionen lassen sich nicht öffnen.</string>
+    <string name="note_wd_not_switched_off">„Debugging über WLAN“ ist noch an. Schalte es bitte selbst aus.</string>
+    <string name="note_pairing_running">Die Kopplung läuft noch. Bitte kurz warten.</string>
+    <string name="note_unlock_canceled">Entsperren abgebrochen.</string>
+    <string name="note_unlock_failed">Entsperren gerade nicht möglich. Versuche es gleich noch einmal.</string>
+    <string name="note_unlock_expired">Die Freigabe ist abgelaufen. Starte bitte erneut.</string>
+    <string name="note_wd_still_off">„Debugging über WLAN“ ist noch aus.</string>
+    <string name="note_pairing_deleted">Kopplung gelöscht. Entferne auch den Eintrag unter „Gekoppelte Geräte“.</string>
+
+    <!-- Hauptseite: Fehlergrund im Status -->
+    <string name="fail_no_service">„Debugging über WLAN“ nicht erreichbar.</string>
+    <string name="fail_hash">PairSpot hat sich beim Start geändert.</string>
+    <string name="fail_daemon">Starte per PC, das Skript zeigt die Details.</string>
+    <string name="fail_not_confirmed">PairSpot meldet den Dienst nicht.</string>
+    <string name="fail_other">Abgebrochen (%1$s).</string>
+
+    <!-- Hauptseite: Karten -->
+    <string name="guide_title">So koppelst du</string>
+    <string name="guide_expanded">Aufgeklappt</string>
+    <string name="guide_collapsed">Zugeklappt</string>
+    <string name="guide_step_1">Verbinde das Handy mit einem WLAN und schalte „Debugging über WLAN“ ein.</string>
+    <string name="guide_step_2">Tippe auf „Gerät über Kopplungscode koppeln“.</string>
+    <string name="guide_step_3">Ziehe die Benachrichtigungsleiste herunter und gib dort den Code ein.</string>
+    <string name="last_start_title">Letzter Start</string>
+    <string name="outcome_started">Dienst gestartet</string>
+    <string name="outcome_restarted">Dienst neu gestartet</string>
+    <string name="outcome_not_confirmed">Dienst nicht bestätigt</string>
+    <string name="outcome_no_service">„Debugging über WLAN“ nicht erreichbar</string>
+    <string name="outcome_hash">PairSpot hat sich geändert</string>
+    <string name="outcome_daemon">Dienst nicht gestartet</string>
+    <string name="outcome_failed">Abgebrochen (%1$s)</string>
 
     <!-- Entsperren -->
     <string name="auth_title">Dienst starten</string>
     <string name="auth_subtitle">Entsperren gibt den Schlüssel für 15 Sekunden frei.</string>
-
-    <!-- Ergebnisse -->
-    <string name="result_started">Dienst gestartet.</string>
-    <string name="result_replaced">Dienst neu gestartet.</string>
-    <string name="result_wd_off">„Debugging über WLAN“ ist wieder aus.</string>
-    <string name="result_wd_still_on">„Debugging über WLAN“ ist noch an. Bitte selbst ausschalten.</string>
-    <string name="result_not_confirmed">PairSpot meldet den Dienst nicht. Bitte erneut starten oder per PC starten.</string>
-    <string name="result_no_service">„Debugging über WLAN“ nicht erreichbar. Ist es an und das Handy im WLAN?</string>
-    <string name="result_key_rejected">Android kennt die Kopplung nicht mehr. Bitte neu koppeln.</string>
-    <string name="result_not_authenticated">Entsperren abgebrochen. Nichts gestartet.</string>
-    <string name="result_hash_mismatch">PairSpot hat sich beim Start geändert. Nichts gestartet.</string>
-    <string name="result_daemon_not_up">Der Dienst ist nicht gestartet. Bitte per PC starten, das Skript zeigt die Details.</string>
-    <string name="result_failed">Start abgebrochen (%1$s). Bitte erneut versuchen.</string>
-
-    <string name="msg_check_status">Gerade nicht möglich. Bitte die Voraussetzungen prüfen.</string>
-    <string name="msg_no_settings">Entwickleroptionen lassen sich nicht öffnen.</string>
-    <string name="msg_notifications_denied">Zum Koppeln braucht der Starter Benachrichtigungen.</string>
-    <string name="msg_local_network_denied">Der Starter braucht Zugriff auf das lokale Netzwerk, um „Debugging über WLAN“ zu finden.</string>
-    <string name="msg_key_failed">Schlüssel nicht erzeugt. Dafür ist eine Displaysperre nötig.</string>
-    <string name="msg_pairing_running">Die Kopplung läuft noch. Bitte kurz warten.</string>
-    <string name="msg_pairing_deleted">Kopplung gelöscht. Bitte auch den Eintrag unter „Gekoppelte Geräte“ entfernen.</string>
 
     <!-- Hilfe und Fußzeile -->
     <string name="back">Zurück</string>

@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.provider.Settings
 import io.github.christian1297.pairspot.starter.core.Rules
@@ -27,10 +29,14 @@ object DeviceChecks {
     /** The installed PairSpot, if the Starter would accept it. */
     class PairSpot(val state: Rules.PairSpotState, val apkPath: String?)
 
+    // The Starter's own signers cannot change while it runs: read once.
+    @Volatile private var ownSigners: List<ByteArray>? = null
+
     fun pairSpot(context: Context): PairSpot {
         val pm = context.packageManager
         val flags = PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())
-        val own = pm.getPackageInfo(context.packageName, flags).signingInfo
+        val own = ownSigners ?: pm.getPackageInfo(context.packageName, flags).signingInfo
+            ?.apkContentsSigners?.map { it.toByteArray() }.orEmpty().also { ownSigners = it }
         val theirs = try {
             pm.getPackageInfo(PAIRSPOT_PACKAGE, flags)
         } catch (_: PackageManager.NameNotFoundException) {
@@ -38,7 +44,7 @@ object DeviceChecks {
         }
         val info = theirs?.applicationInfo
         val state = Rules.checkPairSpot(
-            ownSigners = own?.apkContentsSigners?.map { it.toByteArray() }.orEmpty(),
+            ownSigners = own,
             pairSpotSigners = theirs?.signingInfo?.apkContentsSigners?.map { it.toByteArray() },
             pairSpotHasMultipleSigners = theirs?.signingInfo?.hasMultipleSigners() ?: false,
             sourceDir = info?.sourceDir,
@@ -62,19 +68,45 @@ object DeviceChecks {
         return Rules.hex(md.digest())
     }
 
-    /** Developer options, scrolled to Wireless Debugging (PoC-24). */
-    fun openWirelessDebugging(context: Context): Boolean {
+    /**
+     * Connected to a Wi-Fi network (SPEC 2.8.7, ACCESS_NETWORK_STATE). Initial value when the Starter
+     * comes to the foreground; MainActivity then follows changes with a callback until it pauses.
+     * Nothing in the background. Wireless debugging needs it.
+     */
+    @Suppress("DEPRECATION") // allNetworks: the only synchronous way to see a Wi-Fi that is not the default network.
+    fun wifiConnected(context: Context): Boolean {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return true
+        return runCatching {
+            cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }
+        }.getOrDefault(true)
+    }
+
+    /** Keys of the switches in the developer options, used as scroll target (PoC-24). */
+    const val KEY_WIRELESS_DEBUGGING = "toggle_adb_wireless"
+    const val KEY_USB_DEBUGGING = "enable_adb"
+
+    /** Developer options, scrolled to the switch [scrollTo] (Settings highlights it). */
+    fun openDeveloperOptions(context: Context, scrollTo: String = KEY_WIRELESS_DEBUGGING): Boolean {
         val intent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
-            .putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
-            // CLEAR_TASK: an already open Settings task would only be brought to the front, and then
-            // the scroll target is ignored (S1 device test).
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        return try {
-            context.startActivity(intent)
-            true
-        } catch (_: ActivityNotFoundException) {
-            false
-        }
+            .putExtra(":settings:fragment_args_key", scrollTo)
+        // CLEAR_TASK: an already open Settings task would only be brought to the front, and then
+        // the scroll target is ignored (S1 device test).
+        return open(context, intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK))
+    }
+
+    fun openAppSettings(context: Context): Boolean =
+        open(context, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+
+    fun openWifiSettings(context: Context): Boolean = open(context, Intent(Settings.ACTION_WIFI_SETTINGS))
+
+    fun openNotificationSettings(context: Context): Boolean =
+        open(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+
+    private fun open(context: Context, intent: Intent): Boolean = try {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
     }
 
     fun openPairSpot(context: Context): Boolean {
