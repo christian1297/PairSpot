@@ -4,30 +4,30 @@
 
 **Your phone's hotspot turns itself on when your car or headphones connect, and off again when they leave.**
 
+[![Release](https://img.shields.io/github/v/release/christian1297/PairSpot?label=release)](../../releases/latest)
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/badge/download-latest%20release-2ea44f)](../../releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Android 16 | 17](https://img.shields.io/badge/Android-16%20%7C%2017-3ddc84)
 [![Built with AI](https://img.shields.io/badge/built%20with-AI%20assistance-8a63d2)](#how-this-project-was-made)
 
+<img src="docs/hero.svg" width="100%" alt="A trigger device connects over Bluetooth and the hotspot turns on; it disconnects and the hotspot turns off again">
+
 </div>
 
-PairSpot is a small Android app for one job. When the phone connects over Bluetooth to a **trigger
-device** you choose, such as a car stereo or a pair of headphones, it switches on
-the mobile Wi-Fi hotspot. When the last trigger device disconnects, it switches the hotspot off again.
+PairSpot does one job: when your phone connects over Bluetooth to a **trigger device** you choose,
+such as a car stereo or headphones, it switches on the Wi-Fi hotspot. When the last trigger device
+disconnects, it switches the hotspot off again.
 
 It needs **no root, no Shizuku, no Device Owner and no accessibility service**. A tiny helper service
-is started once from a Windows PC over USB (ADB), and again after each phone reboot. The optional
-[PairSpot Starter](#starting-without-a-pc-optional-starter) can start it on the phone itself instead.
-
-## Screenshots
+is started from a Windows PC over USB (ADB) after each phone reboot, or on the phone itself with the
+optional [PairSpot Starter](#starting-without-a-pc-optional-starter).
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/main.png" width="240" alt="Main screen"><br><sub>Status at a glance</sub></td>
-    <td align="center"><img src="docs/screenshots/settings.png" width="240" alt="Settings"><br><sub>Settings and notifications</sub></td>
-    <td align="center"><img src="docs/screenshots/triggers.png" width="240" alt="Choosing trigger devices"><br><sub>Choosing trigger devices</sub></td>
-    <td align="center"><img src="docs/screenshots/howto.png" width="240" alt="How PairSpot works"><br><sub>Built-in explanation</sub></td>
+    <td align="center"><img src="docs/screenshots/main.png" width="190" alt="Main screen"><br><sub>Status at a glance</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="190" alt="Settings"><br><sub>Settings and notifications</sub></td>
+    <td align="center"><img src="docs/screenshots/triggers.png" width="190" alt="Choosing trigger devices"><br><sub>Choosing trigger devices</sub></td>
+    <td align="center"><img src="docs/screenshots/howto.png" width="190" alt="How PairSpot works"><br><sub>Built-in explanation</sub></td>
   </tr>
 </table>
 
@@ -35,17 +35,14 @@ is started once from a Windows PC over USB (ADB), and again after each phone reb
 
 - **Automatic on and off.** On when a trigger device connects; off about 40–70 s after the last one
   disconnects, so a short dropout does not interrupt the hotspot.
-- **Never touches your own hotspot.** PairSpot only switches off a hotspot that PairSpot switched on.
-  If you turned it on yourself, it stays on.
+- **Leaves your own hotspot alone.** PairSpot only switches off a hotspot that PairSpot switched on.
 - **Sensible conditions.** It does not switch on in airplane mode, with mobile data off, below an
   optional battery threshold, or while the phone is on Wi-Fi (unless you allow it).
+- **Bluetooth off means hotspot off**, right away.
 - **Battery friendly.** No background service, no wake locks, no polling while the hotspot is off.
-  The battery level is checked once on connect and then only every 10 minutes while PairSpot's own
-  hotspot is running. While Wi-Fi holds the hotspot back, Android reports when Wi-Fi goes away
-  (if that report comes during a Wi-Fi handover, PairSpot checks again at most three times, then waits).
-- **Bluetooth off means hotspot off.** If you switch Bluetooth off, PairSpot's hotspot goes off immediately.
-- **Quiet notifications.** Switched on, switched off, held back, not switchable: each can be turned off.
-  The lock screen only shows "PairSpot", never device names.
+  While PairSpot's hotspot runs, the battery level is checked every 10 minutes.
+- **Quiet notifications.** Each kind can be turned off. The lock screen only shows "PairSpot", never
+  device names.
 - **Minimal permissions.** Bluetooth, notifications, network state and boot. No Internet, no location.
 - English and German.
 
@@ -53,26 +50,36 @@ is started once from a Windows PC over USB (ADB), and again after each phone reb
 
 ```mermaid
 flowchart LR
-    BT[Trigger device<br>connects or disconnects] --> APP
+    BT["Trigger device<br>connects or disconnects"] --> APP
     subgraph Phone
-        APP["PairSpot app<br><i>normal app, no special rights</i><br>checks Wi-Fi, mobile data, battery"]
-        D["PairSpot service<br><i>shell user, started via ADB</i><br>only ON, OFF, STATUS"]
+        APP["<b>PairSpot app</b><br><i>normal app, no special rights</i><br>checks Wi-Fi, mobile data, battery"]
+        D["<b>PairSpot service</b><br><i>shell user, started via ADB</i><br>only ON, OFF, STATUS"]
         T[Android tethering]
         APP -- "2-byte binder call" --> D
         D --> T
     end
-    PC[Windows PC<br>start-daemon.cmd] -. "once per reboot, over USB" .-> D
+    PC["Windows PC<br>start-daemon.cmd"] -. "after a reboot, over USB" .-> D
+    ST["PairSpot Starter<br><i>optional</i>"] -. "or on the phone,<br>via Wireless debugging" .-> D
+
+    classDef ev fill:#E3F0FA,stroke:#1E5AA8,color:#0B2F47
+    classDef app fill:#1E5AA8,stroke:#123D75,color:#FFFFFF
+    classDef out fill:#FFF3D6,stroke:#F0AE00,color:#3A2800
+    classDef start fill:#F6F8FA,stroke:#8C9BA8,color:#33414D
+    class BT ev
+    class APP,D app
+    class T out
+    class PC,ST start
+    style Phone fill:transparent,stroke:#8C9BA8,stroke-dasharray:4 4
 ```
 
 The **app** reacts to Bluetooth, network and boot events and decides whether the hotspot should be on.
 It has no special rights.
 
 Switching the hotspot needs a permission that normal apps do not get. That is the job of the
-**service** (the *daemon*), which runs as Android's shell user. It is loaded from the installed APK,
-started by a PC script, and understands exactly three commands. It accepts them only from the PairSpot
-app with the signing certificate it was started with.
-
-Details are in [SPEC.md](SPEC.md): architecture, protocol, threat model and design decisions.
+**service** (the *daemon*), which runs as Android's shell user. It is loaded from the installed APK
+and understands exactly three commands. It accepts them only from the PairSpot app with the signing
+certificate it was started with. Details are in [SPEC.md](SPEC.md): architecture, protocol, threat
+model and design decisions.
 
 ## Requirements
 
@@ -117,8 +124,6 @@ needs the PC. Starting from the PC stays the recommended way; the Starter is a c
 - **Start:** tap *Start service* and confirm with your fingerprint or PIN. If *Wireless debugging*
   is off, the Starter opens the setting for you to switch it on, and switches it off again afterwards.
   If it was already on, it stays on. The phone has to be on Wi-Fi for that (Android's rule).
-- **Status:** the Starter shows whether the service is running; PairSpot answers that question only
-  for the Starter.
 - **Expiry:** Android forgets a wireless debugging pairing that has not been used for 7 days. The
   Starter then asks you to pair again.
 - **Updates:** a new release has a new key, so `install.cmd` reinstalls the Starter as well. Pair it
@@ -188,8 +193,9 @@ PairSpot gives a helper shell rights, so it is built defensively:
 
 **The main residual risk is USB debugging itself.** It has to stay on, and anyone with your unlocked
 phone or an authorised PC gets a full ADB shell. That is independent of PairSpot, but PairSpot makes
-you keep it on. Authorise only your own PCs, keep *Wireless debugging* off when you do not need it (the Starter switches it off after a start it switched on), and revoke old USB
-debugging authorisations now and then.
+you keep it on. Authorise only your own PCs, keep *Wireless debugging* off when you do not need it
+(the Starter switches it off after a start it switched on), and revoke old USB debugging
+authorisations now and then.
 
 **The Starter** (optional) holds an ADB key, so it is locked down as well:
 
