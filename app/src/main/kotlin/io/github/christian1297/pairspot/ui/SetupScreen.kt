@@ -44,15 +44,16 @@ import androidx.compose.ui.unit.dp
 import io.github.christian1297.pairspot.R
 import io.github.christian1297.pairspot.data.TriggerDevice
 
-private const val SETUP_STEPS = 4
+private const val SETUP_STEPS = 5
 private const val STEP_BLUETOOTH = 1
 private const val STEP_NOTIFICATIONS = 2
+private const val STEP_BATTERY = 3
 
 /** From this many paired devices on, setup shows a search field. */
 private const val SEARCH_FROM_DEVICES = 5
 private val PAGE_MARGIN = 24.dp
 
-/** First start: welcome, Bluetooth and trigger devices, notifications, service. */
+/** First start: welcome, Bluetooth and trigger devices, notifications, battery usage, service. */
 @Composable
 internal fun SetupScreen(model: UiModel, actions: UiActions, padding: PaddingValues) {
     var step by rememberSaveable { mutableIntStateOf(0) }
@@ -122,6 +123,14 @@ internal fun SetupScreen(model: UiModel, actions: UiActions, padding: PaddingVal
                         }
                     }
                 }
+                STEP_BATTERY -> {
+                    StepHeader(R.drawable.ic_battery, R.string.setup_battery_title, R.string.setup_battery_text)
+                    if (model.batteryExempt) {
+                        StatusLine(R.drawable.ic_check_circle, stringResource(R.string.battery_unrestricted))
+                    } else {
+                        Button(onClick = actions::openBatterySettings) { Text(stringResource(R.string.button_open_settings)) }
+                    }
+                }
                 else -> {
                     StepHeader(R.drawable.ic_service, R.string.setup_daemon_title, R.string.setup_daemon_text)
                     ServiceLine(model.service)
@@ -147,6 +156,13 @@ internal fun SetupScreen(model: UiModel, actions: UiActions, padding: PaddingVal
                 // Selecting no trigger device is allowed; it can be done later.
                 STEP_BLUETOOTH -> Button(onClick = { step++ }, enabled = model.btGranted) {
                     Text(stringResource(R.string.button_next))
+                }
+                // Optional: without the exemption PairSpot still works, only switching off can be late.
+                // Skipping is the quiet button, so "Open settings" stays the main action of the page.
+                STEP_BATTERY -> if (model.batteryExempt) {
+                    Button(onClick = { step++; actions.refresh() }) { Text(stringResource(R.string.button_next)) }
+                } else {
+                    TextButton(onClick = { step++; actions.refresh() }) { Text(stringResource(R.string.button_skip)) }
                 }
                 else -> Button(onClick = { step++; actions.refresh() }) { Text(stringResource(R.string.button_next)) }
             }

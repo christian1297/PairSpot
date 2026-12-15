@@ -33,6 +33,11 @@ class UiModel {
     var versionName by mutableStateOf("")
     /** true if Android does not pause the app when unused (permissions are kept). */
     var hibernationExempt by mutableStateOf(true)
+    /**
+     * true if battery usage is "Unrestricted". Otherwise App Standby can hold back the grace alarm
+     * for up to an hour once Android has moved the app to a rarely used bucket.
+     */
+    var batteryExempt by mutableStateOf(true)
     /** Battery threshold in percent, 0 = off. */
     var batteryThreshold by mutableIntStateOf(0)
     var bluetoothOn by mutableStateOf(true)
@@ -56,4 +61,5 @@ interface UiActions {
     fun test(command: Byte)
     fun openAppSettings()
     fun openHibernationSettings()
+    fun openBatterySettings()
 }

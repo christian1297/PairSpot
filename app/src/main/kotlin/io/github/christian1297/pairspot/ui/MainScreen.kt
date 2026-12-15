@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -88,32 +89,59 @@ internal fun MainScreen(model: UiModel, actions: UiActions, padding: PaddingValu
     }
 }
 
-/** Missing Bluetooth permission or app hibernation; hidden when everything is fine. */
+/** One entry of the warnings card. */
+private class Warning(val title: String, val text: String, val onClick: () -> Unit)
+
+/**
+ * Missing Bluetooth permission, app hibernation or battery optimization, in one card with a
+ * divider between the entries; hidden when everything is fine.
+ */
 @Composable
 private fun WarningsCard(model: UiModel, actions: UiActions) {
-    if (model.btGranted && model.hibernationExempt) return
+    val warnings = buildList {
+        if (!model.btGranted) {
+            add(Warning(stringResource(R.string.warn_bt_title), stringResource(R.string.warn_bt_text), actions::openAppSettings))
+        }
+        if (!model.hibernationExempt) {
+            add(
+                Warning(
+                    stringResource(R.string.warn_hibernation_title),
+                    stringResource(R.string.warn_hibernation_text),
+                    actions::openHibernationSettings,
+                ),
+            )
+        }
+        if (!model.batteryExempt) {
+            add(
+                Warning(
+                    stringResource(R.string.warn_battery_title),
+                    stringResource(R.string.warn_battery_text),
+                    actions::openBatterySettings,
+                ),
+            )
+        }
+    }
+    if (warnings.isEmpty()) return
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.errorContainer,
             contentColor = MaterialTheme.colorScheme.onErrorContainer,
         ),
     ) {
-        if (!model.btGranted) {
-            WarningItem(
-                title = stringResource(R.string.warn_bt_title),
-                text = stringResource(R.string.warn_bt_text),
-                onClick = actions::openAppSettings,
-            )
-        }
-        if (!model.hibernationExempt) {
-            WarningItem(
-                title = stringResource(R.string.warn_hibernation_title),
-                text = stringResource(R.string.warn_hibernation_text),
-                onClick = actions::openHibernationSettings,
-            )
+        warnings.forEachIndexed { index, warning ->
+            if (index > 0) {
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = DIVIDER_ALPHA),
+                )
+            }
+            WarningItem(warning.title, warning.text, warning.onClick)
         }
     }
 }
+
+/** Dividers in the warnings card: visible on the error color without competing with the text. */
+private const val DIVIDER_ALPHA = 0.2f
 
 /** Main switch, greyed out while no trigger device is selected. */
 @Composable

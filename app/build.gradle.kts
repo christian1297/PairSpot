@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.christian1297.pairspot"
         minSdk = 36
         targetSdk = 37
-        versionCode = 19
-        versionName = "0.9.0"
+        versionCode = 20
+        versionName = "0.9.1"
     }
 
     buildTypes {

@@ -39,6 +39,9 @@
     <string name="setup_notif_text">Notifications report errors and confirm switching on.</string>
     <string name="setup_daemon_title">Start the service</string>
     <string name="setup_daemon_text">Connect the phone to the PC over USB, enable USB debugging and run start-daemon. Keep USB debugging enabled afterwards, otherwise the service stops.</string>
+    <string name="setup_battery_title">Battery usage</string>
+    <string name="setup_battery_text">Android holds back apps that are rarely opened. So that the hotspot switches off on time after you leave, set PairSpot’s battery usage to “Unrestricted”. This does not increase battery drain.</string>
+    <string name="battery_unrestricted">Battery usage unrestricted</string>
     <string name="permission_granted">Access granted</string>
     <string name="permission_denied_hint">Access denied. It can be granted in the app settings.</string>
     <string name="no_bonded_devices">No paired devices. Devices are paired in the Bluetooth settings.</string>
@@ -56,6 +59,8 @@
     <string name="button_refresh">Refresh</string>
     <string name="button_search">Search</string>
     <string name="button_app_settings">Open app settings</string>
+    <string name="button_open_settings">Open settings</string>
+    <string name="button_skip">Skip</string>
     <string name="button_on">Hotspot on</string>
     <string name="button_off">Hotspot off</string>
 
@@ -88,6 +93,8 @@
     <string name="warn_bt_title">Bluetooth access missing</string>
     <string name="warn_bt_text">Without access to nearby devices, connections are not detected.</string>
     <string name="warn_hibernation_title">App pausing active</string>
+    <string name="warn_battery_title">Battery optimization active</string>
+    <string name="warn_battery_text">The hotspot may switch off late. Set battery usage to “Unrestricted”.</string>
     <string name="warn_hibernation_text">Android removes permissions from unused apps after a few months. Switch off “Pause app activity if unused”.</string>
 
     <!-- Main screen -->

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1
+
+### PairSpot
+
+- Fix: the hotspot could switch off up to an hour late after a longer drive. Android moves rarely
+  opened apps into a standby bucket with very few alarms per hour, which held back the switch-off
+  timer. New setup step "Battery usage" (can be skipped) and a warning on the main screen while
+  battery usage is not "Unrestricted". No new permission.
+- Warnings on the main screen are separated by dividers.
+
 ## 0.9.0
 
 ### Starter

@@ -37,6 +37,9 @@
     <string name="setup_notif_text">Benachrichtigungen melden Fehler und bestätigen das Einschalten.</string>
     <string name="setup_daemon_title">Dienst starten</string>
     <string name="setup_daemon_text">Handy per USB mit dem PC verbinden, USB-Debugging einschalten und start-daemon ausführen. USB-Debugging danach eingeschaltet lassen, sonst endet der Dienst.</string>
+    <string name="setup_battery_title">Akku-Nutzung</string>
+    <string name="setup_battery_text">Android bremst Apps, die selten geöffnet werden. Damit der Hotspot nach dem Aussteigen pünktlich ausgeht, die Akku-Nutzung von PairSpot auf „Nicht eingeschränkt“ stellen. Der Akkuverbrauch steigt dadurch nicht.</string>
+    <string name="battery_unrestricted">Akku-Nutzung nicht eingeschränkt</string>
     <string name="permission_granted">Zugriff erlaubt</string>
     <string name="permission_denied_hint">Zugriff verweigert. Er kann in den App-Einstellungen erlaubt werden.</string>
     <string name="no_bonded_devices">Keine gekoppelten Geräte. Geräte werden in den Bluetooth-Einstellungen gekoppelt.</string>
@@ -54,6 +57,8 @@
     <string name="button_refresh">Aktualisieren</string>
     <string name="button_search">Suchen</string>
     <string name="button_app_settings">App-Einstellungen öffnen</string>
+    <string name="button_open_settings">Einstellungen öffnen</string>
+    <string name="button_skip">Überspringen</string>
     <string name="button_on">Hotspot an</string>
     <string name="button_off">Hotspot aus</string>
 
@@ -86,6 +91,8 @@
     <string name="warn_bt_title">Bluetooth-Zugriff fehlt</string>
     <string name="warn_bt_text">Ohne Zugriff auf Geräte in der Nähe werden keine Verbindungen erkannt.</string>
     <string name="warn_hibernation_title">App-Pausierung aktiv</string>
+    <string name="warn_battery_title">Akku-Optimierung aktiv</string>
+    <string name="warn_battery_text">Der Hotspot kann verspätet ausgehen. Akku-Nutzung auf „Nicht eingeschränkt“ stellen.</string>
     <string name="warn_hibernation_text">Android entzieht ungenutzten Apps nach einigen Monaten die Berechtigungen. Dafür „App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.</string>
 
     <!-- Hauptbildschirm -->

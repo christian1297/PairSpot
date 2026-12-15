@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.christian1297.pairspot.starter"
         minSdk = 36
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.9.0"
+        versionCode = 3
+        versionName = "0.9.1"
         ndk {
             abiFilters += "arm64-v8a"
         }

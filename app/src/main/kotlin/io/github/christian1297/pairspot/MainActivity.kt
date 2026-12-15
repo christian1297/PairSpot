@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -41,6 +42,8 @@ class MainActivity : ComponentActivity(), UiActions {
         const val POLL_MS = 5_000L
         /** Short binder wait for UI status queries, so they never hold up engine events for long. */
         const val UI_BINDER_WAIT_MS = 1_000L
+        /** Battery page of one app in the system settings (AOSP, not in the public SDK constants). */
+        const val BATTERY_DETAIL_ACTION = "android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL"
     }
 
     private val model = UiModel()
@@ -138,6 +141,8 @@ class MainActivity : ComponentActivity(), UiActions {
                 getSystemService(NotificationManager::class.java).areNotificationsEnabled()
         // The app is rarely opened; without an exemption Android revokes permissions after months.
         model.hibernationExempt = packageManager.isAutoRevokeWhitelisted
+        // Without "Unrestricted" battery usage, App Standby delays the switch-off alarm.
+        model.batteryExempt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
     }
 
     /** Settings and state from private storage (in memory, cheap). */
@@ -262,6 +267,20 @@ class MainActivity : ComponentActivity(), UiActions {
 
     override fun openHibernationSettings() {
         val intent = Intent(Intent.ACTION_AUTO_REVOKE_PERMISSIONS, Uri.fromParts("package", packageName, null))
+        try {
+            startActivity(intent)
+        } catch (e: android.content.ActivityNotFoundException) {
+            openAppSettings()
+        }
+    }
+
+    /**
+     * Battery page of PairSpot, where "Unrestricted" is chosen. The direct page is not public API
+     * on every device; the app info page (one tap away) is the fallback. No extra permission:
+     * the user sets the exemption, the app only checks it.
+     */
+    override fun openBatterySettings() {
+        val intent = Intent(BATTERY_DETAIL_ACTION, Uri.fromParts("package", packageName, null))
         try {
             startActivity(intent)
         } catch (e: android.content.ActivityNotFoundException) {
