@@ -271,8 +271,11 @@ app/tile start (status query).
 | `ACCESS_NETWORK_STATE` | normal | Wi-Fi block, detect mobile data **[PoC-13]** |
 | `RECEIVE_BOOT_COMPLETED` | normal | Reboot notice |
 
-**Not** required: Internet, location, exact alarms, foreground service, battery optimisation exemption (only if
-[PoC-5] forces it – then new approval required).
+**Not** required: Internet, location, exact alarms, foreground service.
+
+**Recommended, not a permission (0.9.1, ADR-33):** battery usage "Unrestricted" for PairSpot. The user
+sets it in the system settings (setup step, can be skipped; warning on the main screen while missing);
+the app only checks `isIgnoringBatteryOptimizations`.
 
 ### 2.8 Optional Starter (v0.4)
 
@@ -588,6 +591,7 @@ the Quick Settings panel is open.
 | 30 | Own ADB client from the AOSP sources; platform TLS + public `SSLSockets.exportKeyingMaterial` (S0: no Conscrypt library needed) + BoringSSL from pinned source for SPAKE2; no Shizuku code (v0.4) | all Apache 2.0 and compatible with MIT; no dependence on a project with a history of distribution restrictions; no hidden APIs | copying Shizuku's ADB classes (Apache 2.0 since 2025, uses a hidden Conscrypt API); libadb-android (GPL-3.0/Apache dual, LGPL dependency, no audit); own SPAKE2 in Java |
 | 31 | **Changed 2026-12-08 (owner decision after S0):** the Starter shows exactly one notification, the pairing-code entry, only while pairing; otherwise no notifications. PairSpot's notifications unchanged | split screen was cumbersome (and lost input when resizing); Android's pairing dialog stays open while the code is typed into the notification (PoC-25) | split screen; boot notification in the Starter; "Open Starter" button in PairSpot's boot notice |
 | 32 | The Starter is mentioned only in PairSpot's in-app help page and the README, not in the setup (v0.4) | the PC way stays clearly the standard | Starter as a setup step |
+| 33 | **Added 2026-12-15 (device finding):** recommend battery usage "Unrestricted"; setup step (skippable) and a warning on the main screen, no new permission | about 10 min after the last interaction Android moved PairSpot into the *frequent*/*rare* App Standby bucket (2 or 1 alarms per hour); the 10-minute battery check used up that quota, so the grace alarm after leaving the car came 10 min to about 1 h late. With the exemption the app is in the *exempted* bucket; it still does nothing without an event, so no extra drain | grace timer in the daemon (new daemon function), exact alarms (new permission) |
 
 ---
 

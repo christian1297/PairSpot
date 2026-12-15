@@ -40,7 +40,8 @@ optional [PairSpot Starter](#pairspot-starter-optional).
   optional battery threshold, or while the phone is on Wi-Fi (unless you allow it).
 - **Bluetooth off means hotspot off**, right away.
 - **Battery friendly.** No background service, no wake locks, no polling while the hotspot is off.
-  While PairSpot's hotspot runs, the battery level is checked every 10 minutes.
+  While PairSpot's hotspot runs, the battery level is checked every 10 minutes. Setup asks you to set
+  battery usage to "Unrestricted" (optional): otherwise Android may delay switching off after you leave.
 - **Quiet notifications.** Each kind can be turned off. The lock screen only shows "PairSpot", never
   device names.
 - **Minimal permissions.** Bluetooth, notifications, network state and boot. No Internet, no location.
